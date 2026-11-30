@@ -78,11 +78,11 @@ when the session marker is unset and reduced motion is off; the overlay is
 it. `aero-window.ts` then gates the exit on real readiness (the parsed document,
 `document.fonts.ready`, and the Welcome photo's `decode()`; deliberately not window
 `load`, which on cellular waits for every icon and the background), timed from when
-the orb's animation started painting: it holds at least 1 second, leaves once
-ready, and starts its exit by 2 seconds. On exit it measures the
+the orb's animation started painting: it holds at least 1.6 seconds, leaves once
+ready, and starts its exit by 2.6 seconds. On exit it measures the
 taskbar's `.start-im`, flies the orb there on an arc, morphs it into the green
 Start tile, and removes the overlay after 600 ms. A CSS failsafe hides the overlay
-at 3 seconds if the module never runs. It does not delay other routes. There is no
+at 3.6 seconds if the module never runs. It does not delay other routes. There is no
 visible skip control: Escape or a tap anywhere dismisses it, and the page's own
 "Skip to content" link hides it through `:target` even before the script loads. Start → Replay welcome clears the session marker and returns to `/`.
 The background video is loaded only when motion and data preferences allow it and

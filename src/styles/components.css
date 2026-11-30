@@ -273,7 +273,7 @@
 
   /* First Light: four motes fuse into the IM orb, which lands in the taskbar as Start. Shown only while html.is-booting. */
   .boot-overlay { position: fixed; z-index: 200; inset: 0; display: none; place-items: center; padding-bottom: 8vh; overflow: hidden; isolation: isolate; color: white; }
-  .is-booting .boot-overlay { display: grid; animation: boot-failsafe 1ms 3s forwards; }
+  .is-booting .boot-overlay { display: grid; animation: boot-failsafe 1ms 3.6s forwards; }
   html:has(#main-content:target) .boot-overlay { display: none; }
   .boot-overlay.is-leaving { pointer-events: none; }
   .boot-sky { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse 90% 40% at 50% 112%, rgba(77,229,150,.45), transparent 60%), linear-gradient(180deg, #0a63c0 0%, #0a4aa4 32%, #082c74 70%, #04163d 100%); }

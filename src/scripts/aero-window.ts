@@ -424,8 +424,8 @@ if (boot) {
   // The inline head script raises the overlay only for a first visit this session with motion allowed.
   if (!root.classList.contains('is-booting')) boot.remove();
   else {
-    const MIN_MS = 1000;
-    const CAP_MS = 2000;
+    const MIN_MS = 1600;
+    const CAP_MS = 2600;
     const EXIT_MS = 600;
     const progress = boot.querySelector<HTMLElement>('[data-boot-progress]');
     const orb = boot.querySelector<HTMLElement>('[data-boot-orb]');
