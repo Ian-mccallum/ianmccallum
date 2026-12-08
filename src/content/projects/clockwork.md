@@ -3,13 +3,12 @@ name: Clockwork
 slug: clockwork
 category: AI & Engineering
 role: Architect & Sole Engineer
-dateRange: Late 2025 – Present
+dateRange: Late 2025 – 2026
 summary: A lead-oriented CRM for home-service teams, with AI-assisted intake, follow-up, quote review, and invoice workflows.
 seoTitle: 'Clockwork: AI-Assisted CRM for Trades | Ian McCallum'
 technologies: [Python, LLM integration, Prompt engineering, Multi-tenant SaaS, Messaging, Payments]
-website: https://beatyourclock.com/clockwork
-featuredOrder: 1
-evidence: Implemented intake, follow-up, quote review, invoice, and outbox mechanisms; the deeper service loop remains in development.
+featuredOrder: 2
+evidence: Implemented intake, follow-up, quote review, invoice, and outbox mechanisms before Beat the Clock moved to consulting in November 2026.
 decisions:
   - Rate-card matches use deterministic prices; unmatched quote drafts can contain unverified estimates.
   - Background work retains explicit retry and failure states instead of hiding them.
@@ -18,7 +17,7 @@ decisions:
   - Tenant access is scoped by company and role.
 ---
 
-Clockwork is the software I build through Beat the Clock. Its current application is a lead-oriented CRM for home-service teams: a request comes in, Tock prepares a brief, follow-ups are scheduled, and quote and invoice work stays visible. I am building a deeper residential service workflow, but that full loop is still in development.
+Clockwork is the software I built through Beat the Clock from late 2025 until November 2026, when Beat the Clock moved to consulting. It is a lead-oriented CRM for home-service teams: a request comes in, Tock prepares a brief, follow-ups are scheduled, and quote and invoice work stays visible. A deeper residential service workflow was planned but never finished.
 
 Tock can draft a reply in the owner's voice. Some messages need a person's confirmation; configured acknowledgements and follow-ups can run automatically when channel and consent rules allow them. The important question is what this particular action is allowed to do.
 

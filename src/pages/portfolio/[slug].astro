@@ -28,7 +28,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'CreativeWork', name
         <div class="article-content"><Content /></div>
         {d.decisions.length > 0 && <section aria-labelledby="decisions"><h2 id="decisions">Engineering decisions</h2><ul class="decision-list">{d.decisions.map((decision) => <li>{decision}</li>)}</ul></section>}
         {d.awards.length > 0 && <section aria-labelledby="awards"><h2 id="awards">Awards</h2><ul class="decision-list">{d.awards.map((award) => <li>{award}</li>)}</ul></section>}
-        <div class="button-row"><a class="aero-button" href={d.website} target="_blank" rel="noopener">Visit project</a><a class="aero-button aero-button--secondary" href="/portfolio">Back to Project Explorer</a></div>
+        <div class="button-row">{d.website && <a class="aero-button" href={d.website} target="_blank" rel="noopener">Visit project</a>}<a class="aero-button aero-button--secondary" href="/portfolio">Back to Project Explorer</a></div>
       </div>
       <dl class="property-list"><div><dt>Category</dt><dd>{d.category}</dd></div><div><dt>By</dt><dd><a href="/about">{personReference.name}</a></dd></div><div><dt>Role</dt><dd>{d.role}</dd></div><div><dt>Date</dt><dd>{d.dateRange}</dd></div><div><dt>Evidence</dt><dd>{d.evidence}</dd></div><div><dt>Tools</dt><dd>{d.technologies.join(', ')}</dd></div></dl>
     </div>

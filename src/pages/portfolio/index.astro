@@ -6,10 +6,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.feature
 const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Ian McCallum Portfolio', url: 'https://www.ianmccallum.com/portfolio', hasPart: projects.map((project) => ({ '@type': 'CreativeWork', name: project.data.name, url: `https://www.ianmccallum.com/portfolio/${project.data.slug}` })) };
 ---
 
-<WindowPageLayout title="Ian McCallum Portfolio | AI, Client & Creative Work" description="Explore Clockwork, Beat the Clock, shipped client websites, Luminate, and creative work by Ian McCallum." windowTitle="Portfolio — Project Explorer" icon="portfolio" schema={schema}>
+<WindowPageLayout title="Ian McCallum Portfolio | AI, Client & Creative Work" description="Explore Beat the Clock, Clockwork, shipped client websites, Luminate, and creative work by Ian McCallum." windowTitle="Portfolio — Project Explorer" icon="portfolio" schema={schema}>
   <div class="page-sheet">
     <h1>Projects built to do real work</h1>
-    <p class="page-intro">Clockwork and Beat the Clock sit beside shipped client sites, award-winning entrepreneurship, and creative production. Open a project for the evidence and decisions behind it.</p>
+    <p class="page-intro">Beat the Clock and Clockwork sit beside shipped client sites, award-winning entrepreneurship, and creative production. Open a project for the evidence and decisions behind it.</p>
     <div class="explorer" role="region" aria-label="Project Explorer" tabindex="0">
       <div class="explorer__toolbar"><span>{projects.length} projects</span><span>Choose a project to open its property sheet</span></div>
       <table class="project-list">

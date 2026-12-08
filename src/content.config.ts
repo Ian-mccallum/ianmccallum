@@ -13,7 +13,7 @@ const projects = defineCollection({
     summary: z.string(),
     seoTitle: z.string().optional(),
     technologies: z.array(z.string()),
-    website: z.url(),
+    website: z.url().optional(),
     media: z.string().optional(),
     poster: z.string().optional(),
     awards: z.array(z.string()).default([]),

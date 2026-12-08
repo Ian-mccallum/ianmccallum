@@ -4,15 +4,17 @@ slug: beat-the-clock
 category: Entrepreneurship
 role: Founder & Lead Engineer
 dateRange: December 2024 – Present
-summary: Ian’s umbrella company for practical automation and AI systems, including Clockwork.
-technologies: [Python, Prompt engineering, AI agents, Product design]
+summary: Ian’s AI consulting practice in Naperville, shipping websites, AI workflows and custom software that clients run in plain English.
+technologies: [AI workflows, Websites & SEO, Custom software, Prompt engineering]
 website: https://beatyourclock.com
 media: /media/projects/btcdemo.mp4
 poster: /media/projects/btcdemo.webp
-featuredOrder: 2
-evidence: Product, positioning, software, and hands-on setup built and operated by Ian.
+featuredOrder: 1
+evidence: Live client sites for Fortivus Academy, Imanol VillaGomez, and the Unravel & Uplift podcast, each changed in plain English and approved by the client.
 ---
 
-Beat the Clock is the company; Clockwork is the product it runs on. Ian designs and builds the software, sets it up on each owner’s real operating numbers, and watches the first weeks closely so the system fits the business rather than forcing the business into a template.
+Beat the Clock is consulting that ships. Ian finds where a business loses time, then builds the fix: a website that gets found in local search, an AI workflow that takes one recurring job off the owner’s plate, or custom software for work no off-the-shelf tool fits.
 
-That combination of software and hands-on implementation is the point: the product supplies the repeatable mechanism, while the setup connects it to a real shop’s rate card, voice, schedule, and approval boundaries.
+Every project works the same way. The client asks for what they want in plain English, AI drafts it or builds a preview, and nothing goes live until they approve it. Clients own the code, the domain and the accounts, and they work with Ian directly.
+
+Beat the Clock started in December 2024 as automation work, then built [Clockwork](/portfolio/clockwork), an AI dispatch desk for trades businesses. In November 2026 it was rebuilt around consulting, because each client needed its own problem solved rather than one product.

@@ -14,7 +14,7 @@ const schema = [
 ];
 ---
 
-<WindowPageLayout title="Ian McCallum | Founder & AI Engineer" description="Ian McCallum is the founder of Beat the Clock, builder of Clockwork, and a Finance and Data Science student at UIUC’s Gies College of Business." windowTitle="Welcome — Ian McCallum" icon="welcome" path="/" root schema={schema}>
+<WindowPageLayout title="Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder, founder of Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC’s Gies College of Business." windowTitle="Welcome — Ian McCallum" icon="welcome" path="/" root schema={schema}>
   <div class="page-sheet welcome-sheet">
     <header class="welcome-profile">
       <Headshot width={128} height={128} />
@@ -22,7 +22,7 @@ const schema = [
       <p class="welcome-role">{profile.title}</p>
       <p class="welcome-location"><span aria-hidden="true">●</span> {profile.location} · {profile.schoolLocation}</p>
     </header>
-    <p class="welcome-intro">Welcome to my site! I founded <a href="/portfolio/beat-the-clock" data-window-link>Beat the Clock</a> and <a href="/portfolio/clockwork" data-window-link>built Clockwork</a>. This desktop is also home to my client work, photography, writing, and everything else I like making. Open a few windows and look around.</p>
+    <p class="welcome-intro">Welcome to my site! I’m an entrepreneur and futurist, and I run <a href="/portfolio/beat-the-clock" data-window-link>Beat the Clock</a>, shipping websites, AI workflows and software for Naperville businesses. This desktop also holds my photos, my writing, and everything else I like making. Open a few windows and look around.</p>
     <nav class="welcome-actions" aria-label="Explore Ian's desktop">
       <a class="aero-button" href="/about" data-window-link><Icon name="about" size={20} />About me</a>
       <a class="aero-button aero-button--secondary" href="/portfolio" data-window-link><Icon name="portfolio" size={20} />Portfolio</a>
@@ -31,7 +31,8 @@ const schema = [
     </nav>
     <section class="welcome-facts" aria-label="Quick facts about Ian McCallum">
       <p><strong>Who is Ian McCallum?</strong> {profile.shortBio}</p>
-      <p><strong>What does Ian build?</strong> AI-assisted workflows, websites for real clients, and visual projects. Explore the <a href="/portfolio" data-window-link>project portfolio</a> or read <a href="/blog" data-window-link>Ian’s writing</a>.</p>
+      <p><strong>What is Beat the Clock?</strong> Ian’s AI consulting practice in Naperville. It ships websites, AI workflows and custom software that clients run in plain English: AI drafts, and nothing goes live until they approve. See <a href="https://beatyourclock.com" target="_blank" rel="noopener">beatyourclock.com</a>.</p>
+      <p><strong>What is Ian into outside of work?</strong> Live music above all, plus photography, soccer, MMA, ping pong, and Scorsese’s <cite>After Hours</cite>. See his <a href="/photos" data-window-link>photos</a> or read <a href="/about#story" data-window-link>his full story</a>.</p>
     </section>
     <nav class="welcome-socials" aria-label="Social profiles">
       {socialLinks.map((link) => <a href={link.href} target="_blank" rel="me noopener"><SocialIcon name={link.label} size={18} /><span>{link.label}</span></a>)}
