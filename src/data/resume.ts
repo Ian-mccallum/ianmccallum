@@ -59,8 +59,9 @@ export const resume: Resume = {
       org: 'Beat the Clock',
       place: 'Naperville, IL',
       points: [
-        'Founded and solely engineer an AI operations company for trades businesses, taking the product from problem interviews through architecture, build, and go-to-market.',
-        'Shipped **Clockwork**, a ten-stage automated platform across eight screens that turns a missed call into a drafted reply, a priced quote, a confirmed appointment, and a collected invoice.',
+        'Run an AI consulting practice that ships websites, AI workflows, and custom software for Naperville-area businesses: clients ask in plain English, AI drafts, and nothing goes live until they approve.',
+        'Moved the **Unravel & Uplift** podcast off Wix to a custom site with a page for every episode (Nov 2026).',
+        'Rebuilt the company around consulting in Nov 2026 after building **Clockwork**, an approval-gated AI platform for trades.',
       ],
     },
     {
@@ -99,7 +100,7 @@ export const resume: Resume = {
       title: 'Clockwork — AI Operations Platform',
       href: '/portfolio/clockwork',
       stack: 'Python, React, JavaScript, LLM APIs',
-      date: 'Dec 2024 – Present',
+      date: 'Late 2025 – 2026',
       points: [
         'Designed the product around an approval-gated agent: every message is drafted for the owner to approve, and the agent earns permission to send a message type on its own only after enough drafts pass unedited — revocable in one tap.',
         'Separated deterministic pricing from model output so quotes compute from each customer\'s own rate card, eliminating a class of AI failure where a hallucinated number costs real money.',
@@ -109,16 +110,16 @@ export const resume: Resume = {
     {
       title: 'beatyourclock.com',
       href: 'https://beatyourclock.com/',
-      stack: 'JavaScript, HTML, CSS',
-      date: '2025',
+      stack: 'Astro, TypeScript, Three.js',
+      date: '2026',
       points: [
-        'Built the company site end to end, including an interactive product simulation and a free assessment tool that quantifies the revenue hours a shop loses each week.',
+        'Rebuilt the consulting site end to end: a cursor-following 3D alarm clock hero, three client case studies, and a project intake form that records scope, budget, and timeline.',
       ],
     },
   ],
   skills: [
-    { label: 'Languages', items: ['Python', 'JavaScript', 'HTML', 'CSS'] },
-    { label: 'Frameworks & Tools', items: ['React', 'Git', 'Premiere Pro', 'After Effects'] },
+    { label: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS'] },
+    { label: 'Frameworks & Tools', items: ['Astro', 'React', 'Three.js', 'Git', 'Premiere Pro', 'After Effects'] },
     { label: 'AI & Systems', items: ['Agent design', 'prompt engineering', 'LLM integration', 'human-in-the-loop approval workflows', 'automated testing of model output', 'multi-tenant architecture'] },
     { label: 'Integrations', items: ['Messaging/SMS', 'payments', 'scheduling', 'invoicing'] },
   ],

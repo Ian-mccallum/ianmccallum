@@ -172,6 +172,8 @@
 
   @media print {
     @page { margin: .45in; }
+    /* Glass blur makes Chrome flatten the page into an image, so a printed or saved CV would lose selectable text. */
+    *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; filter: none !important; }
     body { overflow: visible; color: #111; background: white; }
     .atmosphere, .desktop-icons, .taskbar, .start-menu, .window-titlebar, .window-statusbar, .skip-link, .no-print { display: none !important; }
     .desktop-workspace, .window-frame, .window-frame__body { display: block; width: auto; height: auto; min-height: 0; margin: 0; padding: 0; overflow: visible; border: 0; background: white; box-shadow: none; }
