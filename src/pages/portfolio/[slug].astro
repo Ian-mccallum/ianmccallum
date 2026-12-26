@@ -18,7 +18,7 @@ const image = d.socialImage ?? d.poster ?? '/images/ian-mccallum-headshot.jpg';
 const schema = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.name, description: d.summary, url: `https://www.ianmccallum.com/portfolio/${d.slug}`, creator: personReference, sameAs: d.website };
 ---
 
-<WindowPageLayout title={d.seoTitle ?? `${d.name} | Ian McCallum Portfolio`} description={d.summary} windowTitle={`${d.name} — Project Properties`} icon="project" reading image={image} schema={[schema, breadcrumbs('portfolio', d.name, d.slug)]}>
+<WindowPageLayout title={d.seoTitle ?? `${d.name} | Ian McCallum Portfolio`} description={d.summary} windowTitle={d.name} icon="project" reading image={image} schema={[schema, breadcrumbs('portfolio', d.name, d.slug)]}>
   <article class="page-sheet">
     <BackLink href="/portfolio" label="Project Explorer" />
     <header><h1>{d.name}</h1><p class="page-intro">{d.summary}</p></header>

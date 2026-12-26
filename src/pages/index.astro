@@ -14,13 +14,13 @@ const schema = [
 ];
 ---
 
-<WindowPageLayout title="Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder, founder of Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC’s Gies College of Business." windowTitle="Welcome — Ian McCallum" icon="welcome" path="/" root schema={schema}>
+<WindowPageLayout title="Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder, founder of Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC’s Gies College of Business." windowTitle="Welcome" icon="welcome" path="/" root schema={schema}>
   <div class="page-sheet welcome-sheet">
     <header class="welcome-profile">
       <Headshot width={128} height={128} />
       <h1>Ian McCallum</h1>
       <p class="welcome-role">{profile.title}</p>
-      <p class="welcome-location"><span aria-hidden="true">●</span> {profile.location} · {profile.schoolLocation}</p>
+      <p class="welcome-location">{profile.location} and {profile.schoolLocation}</p>
     </header>
     <p class="welcome-intro">Welcome to my site! I’m an entrepreneur and futurist, and I run <a href="/portfolio/beat-the-clock" data-window-link>Beat the Clock</a>, shipping websites, AI workflows and software for Naperville businesses. This desktop also holds my photos, my writing, and everything else I like making. Open a few windows and look around.</p>
     <nav class="welcome-actions" aria-label="Explore Ian's desktop">
