@@ -12,6 +12,7 @@ interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
+const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const minutes = Math.max(1, Math.ceil((post.body ?? '').trim().split(/\s+/).length / 200));
 const author = d.author === personReference.name ? personReference : { '@type': 'Person', name: d.author };
 const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.publishedAt.toISOString(), dateModified: (d.updatedAt ?? d.publishedAt).toISOString(), author, mainEntityOfPage: `https://www.ianmccallum.com/blog/${d.slug}`, image: `https://www.ianmccallum.com${d.socialImage}` };
@@ -20,7 +21,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', headl
 <WindowPageLayout title={`${d.title} | Ian McCallum`} description={d.description} windowTitle={d.title} icon="blog" reading type="article" image={d.socialImage} publishedAt={d.publishedAt} schema={[schema, breadcrumbs('blog', d.title, d.slug)]}>
   <article class="page-sheet article">
     <BackLink href="/blog" label="All writing" />
-    <header class="article-header"><h1>{d.title}</h1><div class="article-byline"><strong>{d.author === personReference.name ? <a href="/about" rel="author">{d.author}</a> : d.author}</strong><span>·</span><time datetime={d.publishedAt.toISOString()}>{d.publishedAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time><span>·</span><span>{minutes} min read</span></div></header>
+    <header class="article-header"><h1>{d.title}</h1><div class="article-byline"><strong>{d.author === personReference.name ? <a href="/about" rel="author">{d.author}</a> : d.author}</strong><span>·</span><time datetime={d.publishedAt.toISOString()}>{dateFormat.format(d.publishedAt)}</time>{d.updatedAt && <><span>·</span><time datetime={d.updatedAt.toISOString()}>Updated {dateFormat.format(d.updatedAt)}</time></>}<span>·</span><span>{minutes} min read</span></div></header>
     <div class="article-content"><Content /></div>
     <footer class="article-end"><a href="/blog">Back to all writing</a></footer>
   </article>
