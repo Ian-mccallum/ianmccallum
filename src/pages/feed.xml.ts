@@ -7,6 +7,7 @@ export async function GET(context: { site?: URL }) {
     title: 'Ian McCallum',
     description: 'Writing on artificial intelligence, optimism about technology, and building for trades businesses.',
     site: context.site ?? new URL('https://www.ianmccallum.com'),
+    trailingSlash: false,
     items: posts.map((post) => ({ title: post.data.title, description: post.data.description, pubDate: post.data.publishedAt, link: `/blog/${post.data.slug}` })),
   });
 }
