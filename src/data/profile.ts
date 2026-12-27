@@ -5,7 +5,7 @@ export const profile = {
   schoolLocation: 'Champaign, Illinois',
   age: 18,
   summary: 'A builder working across practical AI systems, business execution, shipped client websites, and creative work.',
-  shortBio: 'Ian McCallum is an AI builder and the founder of Beat the Clock, a consulting practice that ships websites, AI workflows and custom software for Naperville-area businesses. From Naperville, Illinois, he studies Finance and Data Science at the University of Illinois Urbana-Champaign’s Gies College of Business. His work spans AI systems, client websites, and creative projects.',
+  shortBio: 'Ian McCallum is an AI builder working on two main projects. Patchwork finds what owners add to the products they own and sizes that gap for brands and makers. Beat the Clock is his consulting practice, which ships websites, AI workflows and custom software for Naperville-area businesses. From Naperville, Illinois, he studies Finance and Data Science at the University of Illinois Urbana-Champaign’s Gies College of Business. His work spans AI systems, client websites, and creative projects.',
   education: [
     {
       school: 'University of Illinois Urbana-Champaign',

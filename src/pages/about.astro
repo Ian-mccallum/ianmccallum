@@ -8,7 +8,7 @@ import { socialLinks } from '../data/social';
 const schema = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': 'https://www.ianmccallum.com/about#profile', name: 'About Ian McCallum', url: 'https://www.ianmccallum.com/about', primaryImageOfPage: person.image, mainEntity: person };
 ---
 
-<WindowPageLayout title="About Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder, founder of Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC." windowTitle="About Ian McCallum" icon="about" type="profile" schema={schema}>
+<WindowPageLayout title="About Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder working on Patchwork and Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC." windowTitle="About Ian McCallum" icon="about" type="profile" schema={schema}>
   <article class="page-sheet page-sheet--wide">
     <header class="profile-header">
       <Headshot width={132} height={132} />
@@ -30,7 +30,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id'
     </section>
     <section aria-labelledby="what-heading">
       <h2 id="what-heading">What does Ian McCallum do?</h2>
-      <p class="measure">Ian McCallum is a founder and AI engineer. He runs <a href="/portfolio/beat-the-clock">Beat the Clock</a>, a consulting practice that ships websites, AI workflows and custom software for Naperville-area businesses, and he builds AI that keeps a person in charge of every change. Before that, he designed <a href="/portfolio/clockwork">Clockwork</a>, an approval-gated AI platform for trades businesses.</p>
+      <p class="measure">Ian McCallum is a founder and AI engineer. He is building <a href="/portfolio/patchwork">Patchwork</a> with his partner Pedro Dias. It finds what owners add to the products they own, sizes what that gap could be worth, and shows who could make it. He also runs <a href="/portfolio/beat-the-clock">Beat the Clock</a>, a consulting practice that ships websites, AI workflows and custom software for Naperville-area businesses.</p>
       <p class="measure">He got his start building custom websites for clients, including concert videographer <a href="/portfolio/imanol-villagomez">Imanol VillaGomez</a>, <a href="/portfolio/fortivus-academy">Fortivus Academy</a>, <a href="/portfolio/tmm-photography">TMM Photography</a>, and <a href="/portfolio/nics-marketing">Nics Marketing</a>. In high school, he also led development of <a href="/portfolio/luminate">Luminate’s</a> national award-winning website for Virtual Enterprises International. See his <a href="/portfolio">portfolio</a>, or read what he’s building on the <a href="/blog">blog</a>.</p>
     </section>
     <section aria-labelledby="btc-heading">
@@ -49,8 +49,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id'
     </section>
     <section aria-labelledby="awards-heading">
       <h2 id="awards-heading">What awards has Ian McCallum won?</h2>
+      <p class="measure"><a href="/portfolio/patchwork">Patchwork</a>, Ian’s project with his partner Pedro Dias, won first place at the Kearney PERLab x Velocity AI Hackathon in November 2026.</p>
       <p class="measure">Ian’s website for <a href="/portfolio/luminate">Luminate</a>, his Virtual Enterprises International firm, won first place nationally in the 2026 E-Commerce Website competition against more than 500 firms, after taking first place in the 2025 Midwest E-Commerce Website competition.</p>
-      <p class="measure">Ian designed, developed, and maintained the site himself. Instead of relying on a conventional site builder, he combined his coding skills with AI-assisted development.</p>
+      <p class="measure">Ian designed, developed, and maintained the Luminate site himself. Instead of relying on a conventional site builder, he combined his coding skills with AI-assisted development.</p>
     </section>
     <section aria-labelledby="skills-heading"><h2 id="skills-heading">Skills & technologies</h2><ul class="tag-list">{profile.skills.map((skill) => <li>{skill}</li>)}</ul></section>
     <section aria-labelledby="hobbies-heading"><h2 id="hobbies-heading">What are Ian McCallum’s hobbies?</h2><p class="measure">Live music comes first: Ian has seen more than 75 artists in concert, with Kanye West at Soldier Field and Rüfüs Du Sol at Lollapalooza at the top of his list. He also plays soccer and ping pong, lifts, trains MMA, fishes, and shoots <a href="/photos">photo</a> and video. His favorite movie is Martin Scorsese’s <cite>After Hours</cite>. <a href="/about#story">Read his full story</a> for more.</p></section>

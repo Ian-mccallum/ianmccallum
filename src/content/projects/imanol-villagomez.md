@@ -3,13 +3,17 @@ name: Imanol VillaGomez
 slug: imanol-villagomez
 category: Client Work
 role: Web Developer & Designer
-dateRange: Client project
 summary: A visual-first portfolio for a concert videographer working across music and nightlife.
+label: Videographer site
+logo: ../../assets/images/photos/imanol-villagomez.jpg
+shot: ../../assets/images/projects/imanol-villagomez.webp
+phoneShot: ../../assets/images/projects/imanol-villagomez-phone.webp
+work: Designed and built a bold, visual-first site that lets his footage lead.
 technologies: [HTML, CSS, JavaScript, React]
 website: https://imanolvillagomez.com
 media: /media/projects/imanol.mp4
 poster: /media/projects/imanol.webp
-featuredOrder: 3
+featuredOrder: 5
 evidence: Shipped client website with a verified testimonial from Imanol VillaGomez.
 ---
 

@@ -1,7 +1,9 @@
+import { initApprovalDemos } from './approval-demo';
 import { initCvViewers } from './cv-mode';
 import { initEmailShields } from './email-shield';
 import { initPhotoGalleries } from './photo-gallery';
 import { initProjectVideos } from './project-video';
+import { initStartSearch } from './start-search';
 import { isCompact } from './viewport';
 
 // Progressive desktop window manager: the static route remains canonical, while
@@ -89,12 +91,12 @@ function initAero() {
   const placeRestoredWindow = (frame: HTMLElement) => {
     if (!frame.dataset.windowDynamic && !frame.classList.contains('is-floating')) return;
     const hostRect = host.getBoundingClientRect();
-    const width = Math.min(900, Math.max(620, hostRect.width - 180));
+    const width = Math.min(1040, Math.max(620, hostRect.width - 180));
     const height = Math.min(700, Math.max(480, hostRect.height - 70));
     cascade = (cascade + 1) % 6;
     frame.style.width = `${width}px`;
     frame.style.height = `${height}px`;
-    frame.style.left = `${Math.max(96, (hostRect.width - width) / 2 + cascade * 18)}px`;
+    frame.style.left = `${Math.max(110, (hostRect.width - width) / 2 + cascade * 18)}px`;
     frame.style.top = `${18 + cascade * 16}px`;
   };
 
@@ -132,6 +134,7 @@ function initAero() {
   const windowStateChanged = (frame: HTMLElement) => frame.dispatchEvent(new CustomEvent('aero:window-state'));
 
   const minimizeFrame = (frame: HTMLElement) => {
+    const heldFocus = frame.contains(document.activeElement);
     frame.classList.add('is-minimized');
     windowStateChanged(frame);
     frame.classList.remove('is-active');
@@ -139,6 +142,8 @@ function initAero() {
     updateTaskbar();
     const next = frames().filter((candidate) => !candidate.classList.contains('is-minimized')).at(-1);
     if (next) setActive(next);
+    // Like Windows, focus lands on the taskbar button that brings the window back.
+    if (heldFocus) document.querySelector<HTMLElement>(`[data-taskbar-route="${CSS.escape(frame.dataset.windowRoute ?? '')}"]`)?.focus();
     announce(`${frameTitle(frame)} minimized.`);
   };
 
@@ -150,19 +155,30 @@ function initAero() {
     announce(`${frameTitle(frame)} restored.`);
   };
 
+  // Keyboard focus follows the window: into it on open, back to the link that opened it on close.
+  const openers = new WeakMap<HTMLElement, Element | null>();
+  const enterFrame = (frame: HTMLElement) => frame.querySelector<HTMLElement>('.window-frame__body')?.focus({ preventScroll: true });
+
   const closeFrame = (frame: HTMLElement) => {
     if (frame.dataset.windowPrimary !== undefined) {
-      if (window.location.pathname !== '/') window.location.assign('/');
+      // A phone shows one page at a time, so a project's X steps back to Portfolio.
+      const closeHref = frame.querySelector<HTMLAnchorElement>('.window-control--close')?.href;
+      if (window.location.pathname !== '/') window.location.assign(desktopMode() || !closeHref ? '/' : closeHref);
       // On a compact screen the Welcome window is the screen; there is no desktop to reveal.
       else if (desktopMode()) minimizeFrame(frame);
       return;
     }
     const title = frameTitle(frame);
+    const opener = openers.get(frame);
     removeTaskbarItem(frame.dataset.windowRoute);
     frame.remove();
     updateTaskbar();
-    const next = frames().filter((candidate) => !candidate.classList.contains('is-minimized')).at(-1);
+    const from = opener?.isConnected ? opener.closest<HTMLElement>('[data-window-frame]:not(.is-minimized)') : null;
+    const next = from ?? frames().filter((candidate) => !candidate.classList.contains('is-minimized')).at(-1);
     if (next) setActive(next);
+    if (from) (opener as HTMLElement).focus({ preventScroll: true });
+    else if (next) enterFrame(next);
+    else startButton?.focus();
     announce(`${title} closed.`);
   };
 
@@ -186,6 +202,7 @@ function initAero() {
     initPhotoGalleries(frame);
     initCvViewers(frame);
     initProjectVideos(frame);
+    initApprovalDemos(frame);
     initDisclosures(frame);
   };
 
@@ -196,9 +213,11 @@ function initAero() {
       return;
     }
     const route = url.pathname;
+    const opener = document.activeElement;
     const existing = frameForRoute(route);
     if (existing) {
       restoreFrame(existing);
+      enterFrame(existing);
       if (url.hash) existing.querySelector<HTMLElement>(url.hash)?.scrollIntoView({ block: 'start' });
       return;
     }
@@ -208,6 +227,9 @@ function initAero() {
       const response = await fetch(route, { headers: { 'X-Aero-Window': '1' } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      // A double-click asks twice; the first answer wins.
+      const opened = frameForRoute(route);
+      if (opened) { restoreFrame(opened); enterFrame(opened); return; }
       const source = page.querySelector<HTMLElement>('[data-window-frame]');
       if (!source) throw new Error('Window content missing');
       const frame = source.cloneNode(true) as HTMLElement;
@@ -224,6 +246,8 @@ function initAero() {
       ensureTaskbarItem(frame);
       setActive(frame);
       updateTaskbar();
+      openers.set(frame, opener);
+      enterFrame(frame);
       if (url.hash) frame.querySelector<HTMLElement>(url.hash)?.scrollIntoView({ block: 'start' });
       announce(`${frameTitle(frame)} opened.`);
     } catch {
@@ -231,8 +255,11 @@ function initAero() {
     }
   };
 
+  const resetSearch = startMenu ? initStartSearch(startMenu, announce) : () => undefined;
+
   const closeMenu = (returnFocus = false) => {
     if (!startMenu || !startButton) return;
+    if (!startMenu.hidden) resetSearch();
     startMenu.classList.remove('is-open');
     startMenu.hidden = true;
     if (startScrim) startScrim.hidden = true;
@@ -293,9 +320,12 @@ function initAero() {
       const route = taskbarItem.dataset.taskbarRoute || normalizeRoute(taskbarItem.href);
       const frame = frameForRoute(route);
       if (!frame) void openRouteWindow(taskbarItem.href);
-      else if (frame.classList.contains('is-minimized')) restoreFrame(frame);
-      else if (frame.classList.contains('is-active')) minimizeFrame(frame);
-      else setActive(frame);
+      else if (frame.classList.contains('is-active') && !frame.classList.contains('is-minimized')) minimizeFrame(frame);
+      else {
+        if (frame.classList.contains('is-minimized')) restoreFrame(frame);
+        else setActive(frame);
+        enterFrame(frame);
+      }
       closeMenu();
       return;
     }
@@ -319,7 +349,8 @@ function initAero() {
       return;
     }
 
-    const windowLink = target.closest<HTMLAnchorElement>('a[data-window-link]');
+    // Any project link inside a window, Markdown included, opens over it instead of replacing the desktop.
+    const windowLink = target.closest<HTMLAnchorElement>('a[data-window-link], [data-window-frame] a[href^="/portfolio"]:not(.window-control)');
     if (windowLink && desktopMode() && windowLink.target !== '_blank' && !windowLink.hasAttribute('download') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
       void openRouteWindow(windowLink.href);
@@ -340,13 +371,6 @@ function initAero() {
       event.preventDefault();
       closeMenu(true);
     }
-  });
-
-  document.querySelector<HTMLInputElement>('[data-start-search]')?.addEventListener('input', (event) => {
-    const query = (event.currentTarget as HTMLInputElement).value.trim().toLowerCase();
-    document.querySelectorAll<HTMLElement>('[data-start-entry]').forEach((entry) => {
-      entry.hidden = Boolean(query) && !entry.textContent?.toLowerCase().includes(query);
-    });
   });
 
   host.addEventListener('dblclick', (event) => {
@@ -408,6 +432,7 @@ function initAero() {
   initPhotoGalleries(document);
   initCvViewers(document);
   initProjectVideos(document);
+  initApprovalDemos(document);
   initDisclosures(document);
   openLinkedDisclosure();
   window.addEventListener('hashchange', openLinkedDisclosure);

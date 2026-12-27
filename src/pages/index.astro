@@ -2,9 +2,9 @@
 import Headshot from '../components/seo/Headshot.astro';
 import WindowPageLayout from '../layouts/WindowPageLayout.astro';
 import Icon from '../components/aero/Icon.astro';
-import SocialIcon from '../components/aero/SocialIcon.astro';
+import ProjectCard from '../components/content/ProjectCard.astro';
 import { profile } from '../data/profile';
-import { socialLinks } from '../data/social';
+import { projects, leadProjects } from '../data/projects';
 import { person, personReference } from '../data/identity';
 
 const schema = [
@@ -12,30 +12,30 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://www.ianmccallum.com/#webpage', url: 'https://www.ianmccallum.com/', name: 'Ian McCallum', mainEntity: personReference, primaryImageOfPage: person.image },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://www.ianmccallum.com/#website', name: profile.name, url: 'https://www.ianmccallum.com/', publisher: personReference },
 ];
+// Compact screens already carry About, Portfolio and CV in the tab bar.
+const more = [
+  { href: '/about', label: 'About me', icon: 'about', tabbed: true },
+  { href: '/photos', label: 'Photos', icon: 'photos', tabbed: false },
+  { href: '/testimonials', label: 'Testimonials', icon: 'testimonials', tabbed: false },
+  { href: '/blog', label: 'Blog', icon: 'blog', tabbed: false },
+] as const;
 ---
 
-<WindowPageLayout title="Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder, founder of Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC’s Gies College of Business." windowTitle="Welcome" icon="welcome" path="/" root schema={schema}>
+<WindowPageLayout title="Ian McCallum | Founder & AI Engineer" description="Ian McCallum is an AI builder working on Patchwork and Beat the Clock, an AI consulting practice in Naperville, and a Finance and Data Science student at UIUC’s Gies College of Business." windowTitle="Welcome" icon="welcome" path="/" root schema={schema}>
   <div class="page-sheet welcome-sheet">
     <header class="welcome-profile">
-      <Headshot width={128} height={128} />
-      <h1>Ian McCallum</h1>
-      <p class="welcome-role">{profile.title}</p>
-      <p class="welcome-location">{profile.location} and {profile.schoolLocation}</p>
+      <Headshot width={132} height={132} />
+      <div><h1>Ian McCallum</h1><p class="welcome-role">{profile.title}</p></div>
+      <p class="welcome-intro">I’m building Patchwork and running Beat the Clock. I study Finance and Data Science at UIUC.</p>
     </header>
-    <p class="welcome-intro">Welcome to my site! I’m an entrepreneur and futurist, and I run <a href="/portfolio/beat-the-clock" data-window-link>Beat the Clock</a>, shipping websites, AI workflows and software for Naperville businesses. This desktop also holds my photos, my writing, and everything else I like making. Open a few windows and look around.</p>
-    <nav class="welcome-actions" aria-label="Explore Ian's desktop">
-      <a class="aero-button" href="/about" data-window-link><Icon name="about" size={20} />About me</a>
-      <a class="aero-button aero-button--secondary" href="/portfolio" data-window-link><Icon name="portfolio" size={20} />Portfolio</a>
-      <a class="aero-button aero-button--secondary" href="/contact" data-window-link><Icon name="contact" size={20} />Contact</a>
-      <a class="aero-button aero-button--secondary" href="/cv#cv-skills" data-window-link><Icon name="cv" size={20} />Skills</a>
-    </nav>
-    <section class="welcome-facts" aria-label="Quick facts about Ian McCallum">
-      <p><strong>Who is Ian McCallum?</strong> {profile.shortBio}</p>
-      <p><strong>What is Beat the Clock?</strong> Ian’s AI consulting practice in Naperville. It ships websites, AI workflows and custom software that clients run in plain English: AI drafts, and nothing goes live until they approve. See <a href="https://beatyourclock.com" target="_blank" rel="noopener">beatyourclock.com</a>.</p>
-      <p><strong>What is Ian into outside of work?</strong> Live music above all, plus photography, soccer, MMA, ping pong, and Scorsese’s <cite>After Hours</cite>. See his <a href="/photos" data-window-link>photos</a> or read <a href="/about#story" data-window-link>his full story</a>.</p>
-    </section>
-    <nav class="welcome-socials" aria-label="Social profiles">
-      {socialLinks.map((link) => <a href={link.href} target="_blank" rel="me noopener"><SocialIcon name={link.label} size={18} /><span>{link.label}</span></a>)}
+    <div class="welcome-projects">{leadProjects.map((project) => <ProjectCard project={project} lead />)}</div>
+    <div class="welcome-actions">
+      <a class="aero-button" href="https://meet.ianmccallum.com">Book a call</a>
+      <a class="aero-button aero-button--secondary is-tabbed" href="/portfolio" data-window-link>See all {projects.length} projects</a>
+      <a class="aero-button aero-button--secondary is-tabbed" href="/cv" data-window-link><Icon name="cv" size={20} />CV</a>
+    </div>
+    <nav class="welcome-more" aria-label="More pages">
+      {more.map((item) => <a class:list={{ 'is-tabbed': item.tabbed }} href={item.href} data-window-link><Icon name={item.icon} size={30} />{item.label}</a>)}
     </nav>
   </div>
 </WindowPageLayout>

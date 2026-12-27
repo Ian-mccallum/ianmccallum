@@ -5,7 +5,6 @@
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
   @media (max-width: 900px) {
-    .desktop-workspace { padding-left: 96px; }
     .project-layout { grid-template-columns: 1fr; }
   }
 
@@ -51,11 +50,11 @@
     .taskbar-separator, .taskbar-running, .taskbar-spacer, .taskbar-socials, .taskbar-clock, .taskbar-item--wide-only { display: none; }
     .start-button { position: relative; flex: 0 0 58px; flex-direction: column; justify-content: center; gap: 3px; width: 58px; height: auto; margin: 5px 2px 5px 0; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; box-shadow: none; }
     .start-im { flex: none; width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 1px 3px rgba(0,30,60,.5); }
-    .start-label { font-size: .6875rem; font-style: normal; font-weight: 600; line-height: 1.1; letter-spacing: .01em; }
+    .start-label { font-size: .75rem; font-weight: 600; line-height: 1.1; letter-spacing: .01em; }
     .taskbar-pins { flex: 1; align-items: stretch; gap: 0; }
     .taskbar-item { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 4px; width: auto; min-width: 0; max-width: none; height: auto; margin: 5px 1px; padding: 0 2px; color: #e2f3ff; border-color: transparent; border-radius: 8px; background: none; box-shadow: none; }
     .taskbar-item img { width: 24px; height: 24px; filter: drop-shadow(0 1px 1px rgba(0,25,48,.45)); }
-    .taskbar-item span { display: block; max-width: 100%; font-size: .6875rem; font-weight: 500; line-height: 1.1; text-shadow: 0 1px 2px rgba(0,30,60,.8); }
+    .taskbar-item span { display: block; max-width: 100%; font-size: .75rem; font-weight: 500; line-height: 1.1; text-shadow: 0 1px 2px rgba(0,30,60,.8); }
     .taskbar-item:is(.is-active, .is-section), .start-button[data-holds-current] { color: #fff; border-color: rgba(255,255,255,.5); background: linear-gradient(rgba(255,255,255,.34), rgba(0,91,159,.42)); box-shadow: inset 0 1px rgba(255,255,255,.45), 0 1px 4px rgba(0,24,45,.4); }
     .taskbar-item:is(.is-active, .is-section) span { font-weight: 650; }
     .taskbar-item::after { content: none; }
@@ -85,36 +84,57 @@
     .gallery { gap: 12px; margin-top: var(--aero-s-5); }
     .gallery img { height: auto; aspect-ratio: 4 / 3; }
 
-    .welcome-sheet { padding: 26px 18px 22px; }
-    .welcome-profile img { width: 112px; }
-    .welcome-profile h1 { margin-top: 10px; font-size: 2.15rem; }
-    .welcome-intro { margin-top: 16px; }
-    .welcome-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
-    .welcome-actions .aero-button { min-height: 48px; padding-inline: 10px; }
-    .welcome-facts { margin-top: 18px; }
-    .welcome-socials { flex-wrap: wrap; gap: 2px; margin-top: 12px; }
-    .welcome-socials a { justify-content: center; min-width: 44px; min-height: 44px; }
+    /* Home: the tab bar already holds Portfolio, CV and About. */
+    .welcome-sheet { padding: 14px; }
+    .welcome-profile { grid-template-rows: auto; align-items: center; gap: 14px; }
+    .welcome-profile img { grid-row: auto; width: 88px; height: 88px; }
+    .welcome-profile > div { align-self: center; }
+    .welcome-profile h1 { font-size: 1.8rem; }
+    .welcome-role { margin-top: 4px; font-size: .9rem; }
+    .welcome-intro { grid-column: 1 / -1; font-size: 1rem; line-height: 1.45; }
+    .welcome-projects { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+    .welcome-projects .project-card__shot { height: 92px; object-position: 50% 24%; }
+    .welcome-actions { margin-top: 14px; }
+    .welcome-sheet .is-tabbed { display: none; }
+    .welcome-more { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; margin-top: 14px; }
+    .welcome-more a { flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; color: var(--aero-ink); border: 1px solid rgba(10,44,77,.28); border-radius: 6px; background: linear-gradient(#fff,#e8f3fc 48%,#c8e3f5 52%,#eef8fd); font-size: .8125rem; text-decoration: none; }
+    .welcome-more a:active { filter: brightness(.94); }
+    .welcome-more img { width: 30px; height: 30px; }
 
-    /* Explorer rows become tappable project cards. */
-    .explorer { overflow: visible; border-radius: var(--aero-r-sm); }
-    .explorer__toolbar span + span { display: none; }
-    .project-list, .project-list tbody { display: block; min-width: 0; }
-    .project-list thead { display: none; }
-    .project-list tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px 38px 16px 16px; border-bottom: 1px solid #dfe8ee; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1 1l6 6-6 6' fill='none' stroke='%235c6f80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 15px center / 8px 14px no-repeat; }
-    .project-list tr:last-child { border-bottom: 0; }
-    .project-list td { display: block; padding: 0; border: 0; font-size: .9rem; }
-    .project-list td[data-label="Name"] { grid-row: 2; font-size: 1.05rem; }
-    .project-list .project-name img { display: none; }
-    .project-list td[data-label="Category"] { grid-row: 1; margin-bottom: 3px; color: var(--aero-water-ink); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .project-list td[data-label="Role"] { grid-row: 3; margin-top: 2px; color: var(--aero-haze); font-size: .82rem; }
-    .project-list .project-summary { grid-row: 4; max-width: none; margin-top: 8px; color: var(--aero-ink-soft); line-height: 1.5; }
+    /* Portfolio: every project is a picture row, whichever view a wider window chose. */
+    .portfolio { display: block; padding: 16px 14px 28px; }
+    .portfolio h1 { margin-bottom: 12px; font-size: 1.55rem; }
+    .portfolio h2 { margin: 18px 0 10px; }
+    .view-switch, .portfolio .explorer { display: none; }
+    .portfolio .portfolio-icons { display: block !important; }
+    .portfolio-leads, .portfolio-tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .portfolio .project-card { flex-direction: row; align-items: stretch; }
+    .portfolio .project-card__shot { flex: none; width: 90px; height: auto; min-height: 60px; }
+    .portfolio .project-card__text { flex: 1; flex-direction: row; align-items: center; gap: 0; padding: 9px 34px 9px 12px; border-top: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1 1l6 6-6 6' fill='none' stroke='%235c6f80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center / 8px 14px no-repeat; }
+    .portfolio .project-card__text .project-logo { display: none; }
+    .portfolio .project-card__text strong { margin: 0; font-size: 1rem; }
+    .portfolio .project-card--lead .project-card__shot { width: 37%; height: auto; min-height: 88px; }
+    .portfolio .project-card--lead .project-card__text strong { font-size: 1.125rem; }
+    .portfolio-archive { margin-top: 8px; }
+
+    /* Project pages: the site as a phone shows it, framed as its own small window. */
+    .project { padding: 18px max(16px, var(--safe-right)) 28px max(16px, var(--safe-left)); }
+    .project-hero > .project-body > .project-media { display: none; }
+    .project-shot--compact-only { display: block; }
+    .project-shot--phone { padding: 14px 0; background: linear-gradient(#9fd0ee, #4f9fd3); box-shadow: none; }
+    .project-shot--phone img { width: 178px; height: 292px; margin-inline: auto; object-fit: cover; object-position: top; padding-top: 20px; border: 1px solid rgba(255,255,255,.8); background: linear-gradient(#55b0e6, #0f6cb6 48%, #00508f 52%, #005ca4) top / 100% 20px no-repeat; box-shadow: 0 10px 26px rgba(2,21,38,.45); }
+    .project-hero--steps .project-shot--phone { padding: 0; background: none; border-radius: 0; }
+    .project-hero--steps .project-shot--phone img { width: 100%; box-shadow: 0 8px 20px rgba(2,21,38,.3); }
+    .project-hero--steps .project-steps li { gap: 10px; }
+    .project-hero--steps .project-steps__mark { width: 36px; height: 36px; }
+    .approval { margin-inline: -4px; }
+    .approval__ask, .approval__body { padding-inline: 16px; }
+    .approval__ask p { font-size: 1.2rem; }
 
     /* A project's property sheet leads, so role, dates, and tools come first. */
-    .project-layout { display: flex; flex-direction: column; gap: 0; }
-    .property-list { order: -1; margin: var(--aero-s-5) 0 var(--aero-s-2); }
+    .project-layout { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
+    .property-list { order: -1; width: 100%; margin: var(--aero-s-5) 0 var(--aero-s-2); }
     .property-list div { grid-template-columns: 80px 1fr; padding: 9px 12px; }
-    .project-media { margin-inline: -8px; border-radius: var(--aero-r-sm); }
-    .project-media + .project-layout .property-list { margin-top: 0; }
 
     .testimonial { grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: 'quote quote' 'avatar cite'; align-items: center; gap: 14px 12px; }
     .testimonial > div:not(.testimonial-avatar) { display: contents; }
@@ -147,18 +167,12 @@
 
   @media (max-width: 390px) {
     .page-sheet { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
-    .welcome-profile img { width: 104px; }
-    .welcome-profile h1 { font-size: 2rem; }
-    .welcome-intro { font-size: .96rem; }
-    .welcome-socials a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 
   @media (max-width: 340px) {
     .start-button { flex-basis: 50px; width: 50px; }
-    .taskbar-item { padding: 0; }
-    .taskbar-item span, .start-label { font-size: .625rem; }
-    .welcome-sheet { padding-inline: 14px; }
-    .welcome-actions .aero-button { gap: 6px; padding-inline: 6px; font-size: .92rem; }
+    /* Labels hold 12px, so tabs share the width by the length of their names. */
+    .taskbar-item { flex: 1 1 auto; min-width: 44px; margin-inline: 0; padding: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {

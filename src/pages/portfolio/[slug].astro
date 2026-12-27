@@ -1,36 +1,78 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
 import WindowPageLayout from '../../layouts/WindowPageLayout.astro';
+import ApprovalDemo from '../../components/content/ApprovalDemo.astro';
 import ProjectMedia from '../../components/content/ProjectMedia.astro';
+import ProjectShot from '../../components/content/ProjectShot.astro';
+import ProjectSteps from '../../components/content/ProjectSteps.astro';
 import BackLink from '../../components/aero/BackLink.astro';
+import { projects, archivedProjects } from '../../data/projects';
+import { testimonials } from '../../data/testimonials';
 import { personReference } from '../../data/identity';
 import { breadcrumbs } from '../../data/breadcrumbs';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
+  return [...projects, ...archivedProjects].map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
 }
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
-const image = d.socialImage ?? d.poster ?? '/images/ian-mccallum-headshot.jpg';
+const image = d.socialImage ?? d.shot?.src ?? '/images/ian-mccallum-headshot.jpg';
 const schema = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.name, description: d.summary, url: `https://www.ianmccallum.com/portfolio/${d.slug}`, creator: personReference, sameAs: d.website };
+const quote = testimonials.find((testimonial) => testimonial.project === d.slug);
+// Wraps from the last project, and from an archived one, back to the first.
+const next = projects[(projects.findIndex(({ data }) => data.slug === d.slug) + 1) % projects.length].data;
+const facts = [
+  ['Role', d.role],
+  ['Date', d.dateRange],
+  // A quote or a win above already says this.
+  ['Evidence', quote || d.win ? undefined : d.evidence],
+  ['Tools', d.technologies.join(', ')],
+].filter(([, value]) => value);
 ---
 
 <WindowPageLayout title={d.seoTitle ?? `${d.name} | Ian McCallum Portfolio`} description={d.summary} windowTitle={d.name} icon="project" reading image={image} schema={[schema, breadcrumbs('portfolio', d.name, d.slug)]}>
-  <article class="page-sheet">
-    <BackLink href="/portfolio" label="Project Explorer" />
-    <header><h1>{d.name}</h1><p class="page-intro">{d.summary}</p></header>
-    {d.media && d.poster && <ProjectMedia src={d.media} poster={d.poster} title={d.name} />}
+  <article class="page-sheet project">
+    <div class:list={['project-hero', { 'project-hero--steps': d.steps.length }]}>
+      <header class="project-head">
+        <div class="project-id"><Image class="project-logo" src={d.logo} alt="" width={68} height={68} densities={[1, 2, 3]} loading="eager" /><h1>{d.name}</h1></div>
+        <p class="project-line">{d.summary}</p>
+        {d.website && <a class="aero-button project-visit" href={d.website} target="_blank" rel="noopener">{d.websiteLabel}</a>}
+      </header>
+      {d.shot && (
+        <div class="project-body">
+          {d.media && d.poster
+            ? <><ProjectMedia src={d.media} poster={d.poster} title={d.name} /><ProjectShot shot={d.shot} phoneShot={d.phoneShot} name={d.name} compactOnly /></>
+            : <ProjectShot shot={d.shot} phoneShot={d.phoneShot} name={d.name} />}
+          <div class="project-side">
+            {d.steps.length > 0 && <ProjectSteps steps={d.steps} />}
+            {quote && (
+              <figure class="project-quote">
+                <span class="testimonial-avatar">{'image' in quote ? <Image src={quote.image} alt="" width={60} height={60} densities={[1, 2, 3]} /> : quote.initials}</span>
+                <div><blockquote>“{quote.excerpt}”</blockquote><figcaption>{quote.name}, {quote.role}</figcaption></div>
+              </figure>
+            )}
+            {d.win && <div class="project-win"><strong>{d.win.place}</strong><span>{d.win.event}</span>{d.win.logo && <img src={d.win.logo} alt={d.win.logoAlt} width="165" height="18" />}{d.win.credit && <span>{d.win.credit}</span>}</div>}
+            {d.work && <div class="project-work"><h2>{d.dateRange?.endsWith('Present') ? 'What I do' : 'What I did'}</h2><p>{d.work}</p></div>}
+            {d.bookACall && <a class="aero-button aero-button--secondary project-book" href="https://meet.ianmccallum.com">{d.category === 'Client Work' ? 'Want one like this? Book a call' : 'Book a call'}</a>}
+          </div>
+        </div>
+      )}
+    </div>
+    {d.slug === 'beat-the-clock' && <ApprovalDemo />}
     <div class="project-layout">
       <div>
         <div class="article-content"><Content /></div>
-        {d.decisions.length > 0 && <section aria-labelledby="decisions"><h2 id="decisions">Engineering decisions</h2><ul class="decision-list">{d.decisions.map((decision) => <li>{decision}</li>)}</ul></section>}
-        {d.awards.length > 0 && <section aria-labelledby="awards"><h2 id="awards">Awards</h2><ul class="decision-list">{d.awards.map((award) => <li>{award}</li>)}</ul></section>}
-        <div class="button-row">{d.website && <a class="aero-button" href={d.website} target="_blank" rel="noopener">Visit project</a>}<a class="aero-button aero-button--secondary" href="/portfolio">Back to Project Explorer</a></div>
+        {d.decisions.length > 0 && <section aria-labelledby={`${d.slug}-decisions`}><h2 id={`${d.slug}-decisions`}>Engineering decisions</h2><ul class="decision-list">{d.decisions.map((decision) => <li>{decision}</li>)}</ul></section>}
+        {d.awards.length > 0 && <section aria-labelledby={`${d.slug}-awards`}><h2 id={`${d.slug}-awards`}>Awards</h2><ul class="decision-list">{d.awards.map((award) => <li>{award}</li>)}</ul></section>}
       </div>
-      <dl class="property-list"><div><dt>Category</dt><dd>{d.category}</dd></div><div><dt>By</dt><dd><a href="/about">{personReference.name}</a></dd></div><div><dt>Role</dt><dd>{d.role}</dd></div><div><dt>Date</dt><dd>{d.dateRange}</dd></div><div><dt>Evidence</dt><dd>{d.evidence}</dd></div><div><dt>Tools</dt><dd>{d.technologies.join(', ')}</dd></div></dl>
+      <dl class="property-list">{facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
     </div>
+    <nav class="project-next" aria-label="More projects">
+      <BackLink href="/portfolio" label="All projects" />
+      <a href={`/portfolio/${next.slug}`}>Next: {next.name}<Image class="project-logo" src={next.logo} alt="" width={40} height={40} densities={[1, 2, 3]} /></a>
+    </nav>
   </article>
 </WindowPageLayout>

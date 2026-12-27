@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; lead?: boolean }
+const { project: { data }, lead = false } = Astro.props;
+---
+
+<a class:list={['project-card', { 'project-card--lead': lead }]} href={`/portfolio/${data.slug}`} data-window-link>
+  {data.shot && <Image class="project-card__shot" src={data.shot} alt="" widths={lead ? [360, 720, 1100] : [240, 480]} sizes={lead ? '(max-width: 760px) 92vw, 380px' : '(max-width: 760px) 78px, 210px'} loading={lead ? 'eager' : 'lazy'} />}
+  <span class="project-card__text">
+    <Image class="project-logo" src={data.logo} alt="" width={48} height={48} densities={[1, 2, 3]} />
+    <span><strong>{data.name}</strong><span>{data.label}</span></span>
+  </span>
+</a>

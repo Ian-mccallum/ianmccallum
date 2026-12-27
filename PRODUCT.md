@@ -10,17 +10,17 @@ visitors, potential collaborators, clients, and UIUC-adjacent readers use the sa
 URLs without a forced funnel.
 
 The current canonical profile is: UIUC Gies College of Business student studying
-Finance + Data Science; founder of Beat the Clock; architect and sole engineer of
-Clockwork; based between Naperville and Champaign, Illinois. Do not describe Ian as
-an incoming UIUC student.
+Finance + Data Science; building Patchwork with partner Pedro Dias; founder of Beat
+the Clock, an AI consulting practice; based between Naperville and Champaign,
+Illinois. Do not describe Ian as an incoming UIUC student. For Patchwork, say only
+that Ian and Pedro Dias are partners, never who built what.
 
 ## Positioning
 
 Breadth is the pitch. Applied AI systems, business execution, shipped client sites,
-award-winning entrepreneurship, and creative work coexist as evidence. Clockwork's
-precise mechanism must remain intact: approval-gated AI behavior, deterministic
-pricing outside model output, explicit retryable failures, an auditable outbox, and
-role-separated multi-tenant access.
+award-winning entrepreneurship, and creative work coexist as evidence. Patchwork and
+Beat the Clock lead, in that order. Clockwork is archived: its case study keeps its
+URL and its precise mechanism, but only the Portfolio archive link leads to it.
 
 ## Product surfaces
 
@@ -39,7 +39,8 @@ JavaScript-off route navigation remain part of the product contract.
 
 ## Principles
 
-1. Breadth is the evidence; do not collapse the site into one flagship funnel.
+1. Two projects lead and breadth is the evidence; do not collapse the site into one
+   flagship funnel.
 2. Preserve technical precision over generic marketing polish.
 3. Ship only production-ready, factual content because links are used in live
    outreach and applications.
@@ -54,7 +55,8 @@ JavaScript-off route navigation remain part of the product contract.
 Supported claims include Ian's UIUC Gies Finance + Data Science studies, 4.25 high
 school GPA, Illinois State Scholar and Magna Cum Laude recognition, Luminate's VEI
 regional and national first-place results, real shipped client websites, verified
-testimonials, and the documented Clockwork implementation. Do not invent metrics,
+testimonials, the documented Clockwork implementation, and Patchwork's first place at
+the Kearney PERLab x Velocity AI Hackathon (November 14 to 15, 2026). Do not invent metrics,
 customers, testimonials, pricing, or outcomes.
 
 ## Technical constraints

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { matchesSearch } from '../src/scripts/start-search.ts';
 
 const routes = [
   ['/', 'dist/index.html'],
@@ -12,6 +13,7 @@ const routes = [
   ['/portfolio/imanol-villagomez', 'dist/portfolio/imanol-villagomez/index.html'],
   ['/portfolio/luminate', 'dist/portfolio/luminate/index.html'],
   ['/portfolio/nics-marketing', 'dist/portfolio/nics-marketing/index.html'],
+  ['/portfolio/patchwork', 'dist/portfolio/patchwork/index.html'],
   ['/portfolio/tmm-photography', 'dist/portfolio/tmm-photography/index.html'],
   ['/portfolio/vokel', 'dist/portfolio/vokel/index.html'],
   ['/cv', 'dist/cv/index.html'],
@@ -79,10 +81,49 @@ test('navigation uses real links and no hidden page copies', () => {
   for (const href of ['/about', '/portfolio', '/cv', '/photos', '/testimonials', '/blog', '/contact']) assert.match(html, new RegExp(`href="${href}"`));
   assert.doesNotMatch(html, /id="about-window"|id="portfolio-window"|ios-app-panel/);
   assert.doesNotMatch(html, /builds across disciplines/i);
-  assert.match(html, /Welcome to my site!/);
+  assert.match(html, /I’m building Patchwork and running Beat the Clock/);
+  assert.match(html, /href="https:\/\/meet\.ianmccallum\.com"/);
   assert.match(html, /data-window-link/);
   assert.match(html, /aria-label="Social profiles"/);
   assert.match(html, /class="start-menu__body"/);
+});
+
+const main = (file) => readFileSync(file, 'utf8').match(/<main\b[^]*<\/main>/)[0];
+
+test('Patchwork leads, Beat the Clock follows, and Clockwork is only the archive link', () => {
+  const portfolio = main('dist/portfolio/index.html');
+  const cards = [...portfolio.matchAll(/class="project-card[^"]*"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="project-card/g)].map((match) => match[1] ?? match[2]);
+  assert.deepEqual(cards, ['patchwork', 'beat-the-clock', 'fortivus-academy', 'luminate', 'imanol-villagomez', 'tmm-photography', 'nics-marketing', 'vokel'].map((slug) => `/portfolio/${slug}`));
+  assert.equal((portfolio.match(/\/portfolio\/clockwork/g) ?? []).length, 1);
+  assert.match(portfolio, /Archive: Clockwork/);
+  assert.match(portfolio, /name="portfolio-view"[^>]*value="details"|value="details"[^>]*name="portfolio-view"/);
+  for (const file of routes.map(([, path]) => path).filter((path) => !/dist\/(portfolio|blog)\//.test(path))) assert.doesNotMatch(readFileSync(file, 'utf8'), /href="\/portfolio\/clockwork"/, file);
+});
+
+test('project pages show the client in their own words and lead to the next project', () => {
+  const clean = (html) => html.replace(/&#39;/g, '’').replace(/&amp;/g, '&');
+  const quotes = clean(main('dist/testimonials/index.html'));
+  for (const slug of ['fortivus-academy', 'imanol-villagomez', 'tmm-photography', 'nics-marketing']) {
+    const page = clean(main(`dist/portfolio/${slug}/index.html`));
+    const excerpt = page.match(/<blockquote[^>]*>\s*(?:<p[^>]*>)?“(.+?)”/)?.[1].replace(/…/g, '').trim();
+    assert.ok(excerpt && quotes.includes(excerpt), `${slug} quote is not in the full testimonial: ${excerpt}`);
+    assert.match(page, /href="https:\/\/meet\.ianmccallum\.com"/);
+    assert.match(page, />Next: /);
+  }
+  const patchwork = main('dist/portfolio/patchwork/index.html');
+  assert.match(patchwork, /\/images\/kearney\.svg/);
+  assert.match(patchwork, /Pedro Dias and I are partners\./);
+  assert.match(main('dist/portfolio/beat-the-clock/index.html'), /data-approval-demo[^>]*hidden/);
+});
+
+test('Start search covers pages, projects and published posts', () => {
+  const menu = readFileSync('dist/index.html', 'utf8').match(/id="start-menu"[^]*?<\/nav>|id="start-menu"[^]*$/)[0];
+  for (const href of ['/cv', '/portfolio/patchwork', '/portfolio/vokel', '/blog/approval-gates-ai-service-businesses']) assert.match(menu, new RegExp(`href="${href}"`));
+  assert.doesNotMatch(menu, /draft-fixture-never-publish/);
+  assert.ok(matchesSearch('résumé', 'CV resume'));
+  assert.ok(matchesSearch('beat clock', 'Beat the Clock'));
+  assert.ok(!matchesSearch('ai', 'Protected email'), 'words match from their start, not their middle');
+  assert.ok(!matchesSearch('patchwork zebra', 'Patchwork'));
 });
 
 test('About keeps Ian\'s full story, in his voice, behind Read my full story', () => {

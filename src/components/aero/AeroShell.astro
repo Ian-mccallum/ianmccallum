@@ -12,8 +12,9 @@ interface Props {
   icon: IconName | 'warning' | 'project';
   reading?: boolean;
   root?: boolean;
+  status?: string;
 }
-const { path, title, windowTitle, icon, reading = false, root = false } = Astro.props;
+const { path, title, windowTitle, icon, reading = false, root = false, status } = Astro.props;
 ---
 
 <BackgroundAtmosphere />
@@ -23,7 +24,7 @@ const { path, title, windowTitle, icon, reading = false, root = false } = Astro.
     {navigation.filter((item) => item.href !== '/').map((item) => <DesktopIcon {...item} />)}
   </nav>
   <main id="main-content" class="desktop-workspace" tabindex="-1" data-window-host>
-    <WindowFrame title={windowTitle} icon={icon} reading={reading} path={path} restored={root}><slot /></WindowFrame>
+    <WindowFrame title={windowTitle} icon={icon} reading={reading} path={path} restored={root} status={status}><slot /></WindowFrame>
     <p class="sr-only" role="status" aria-live="polite" data-window-status></p>
   </main>
   <Taskbar path={path} title={title} icon={icon} />

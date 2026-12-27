@@ -1,11 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Headshot from '../seo/Headshot.astro';
 import { navigation } from '../../data/navigation';
+import { projects } from '../../data/projects';
 import { socialLinks } from '../../data/social';
 import Icon from './Icon.astro';
 import SocialIcon from './SocialIcon.astro';
 interface Props { path: string }
 const { path } = Astro.props;
+const posts = await getCollection('blog', ({ data }) => !data.draft);
 ---
 
 <div class="start-scrim" data-start-scrim hidden></div>
@@ -16,14 +20,30 @@ const { path } = Astro.props;
   </div>
   <div class="start-menu__body">
     <div class="start-menu__programs">
-      <div class="start-menu__links" data-start-links>
-        {navigation.map((item) => (
-          <a href={item.href} data-window-link data-start-entry aria-current={item.href === path ? 'page' : undefined}><Icon name={item.icon} size={25} /><span>{item.label}</span></a>
-        ))}
+      <div class="start-menu__links">
+        <div role="group" aria-label="Pages" data-start-group="pages">
+          <p class="start-menu__group">Pages</p>
+          {navigation.map((item) => (
+            <a href={item.href} data-window-link data-start-entry data-keywords={item.keywords} aria-current={item.href === path ? 'page' : undefined}><Icon name={item.icon} size={25} /><span>{item.label}</span></a>
+          ))}
+        </div>
+        <div role="group" aria-label="Projects" data-start-group="projects" hidden>
+          <p class="start-menu__group">Projects</p>
+          {projects.map(({ data }) => (
+            <a href={`/portfolio/${data.slug}`} data-window-link data-start-entry data-keywords={[data.category, data.role, data.summary, ...data.technologies].join(' ')}><Image class="project-logo" src={data.logo} alt="" width={36} height={36} densities={[1, 2]} loading="lazy" /><span><strong>{data.name}</strong>{' '}<small>{data.label}</small></span></a>
+          ))}
+        </div>
+        <div role="group" aria-label="Blog" data-start-group="blog" hidden>
+          <p class="start-menu__group">Blog</p>
+          {posts.map(({ data }) => (
+            <a href={`/blog/${data.slug}`} data-window-link data-start-entry data-keywords={data.description}><Icon name="blog" size={36} loading="lazy" /><span><strong>{data.title}</strong>{' '}<small>Blog post</small></span></a>
+          ))}
+        </div>
+        <p class="start-menu__empty" data-start-empty hidden></p>
       </div>
       <label class="start-menu__search">
-        <span class="sr-only">Search pages</span>
-        <input type="search" placeholder="Search pages…" autocomplete="off" enterkeyhint="go" data-start-search />
+        <span>Search projects, posts and pages</span>
+        <input type="search" autocomplete="off" enterkeyhint="go" data-start-search />
       </label>
     </div>
     <div class="start-menu__places">
