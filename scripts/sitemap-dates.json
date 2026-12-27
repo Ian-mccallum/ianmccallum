@@ -8,8 +8,8 @@
       "src/components/seo/Headshot.astro",
       "public/images/ian-mccallum-headshot.jpg"
     ],
-    "fingerprint": "c3e31efd5ce3e678f1bb1fa028a37a5dae6880ea1f99d6a1a03829ca46e6ab55",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "0b104fd64416dde055626c9dca76d0f72d0bb846cd394fa74ff78e1336126502",
+    "lastmod": "2026-12-27T01:58:43.000Z"
   },
   "/about": {
     "files": [
@@ -20,8 +20,8 @@
       "src/components/seo/Headshot.astro",
       "public/images/ian-mccallum-headshot.jpg"
     ],
-    "fingerprint": "50709209a6e0af06aaa8a1d3ba09620a25c46efba2aa7a8c1e75e7b291d79ed3",
-    "lastmod": "2026-12-27T01:54:18.000Z"
+    "fingerprint": "cb63145fc58ff2651c0e767521db31f9a6320d8f3f8f76a7dff0984967dd989f",
+    "lastmod": "2026-12-27T01:58:43.000Z"
   },
   "/cv": {
     "files": [
