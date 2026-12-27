@@ -1,8 +1,8 @@
 ---
 title: 2007 thought the future would be beautiful
-description: Why I am an optimist about AI, and why I am pointing it at trades businesses instead of everyone else.
+description: Why I am an optimist about AI, and why I am pointing it at small businesses instead of everyone else.
 publishedAt: 2026-08-26
-updatedAt: 2026-09-29
+updatedAt: 2026-12-26
 author: Ian McCallum
 slug: 2007-thought-the-future-would-be-beautiful
 socialImage: /images/ian-mccallum-headshot.jpg
@@ -55,9 +55,11 @@ That is not a glamorous problem. There is no demo video in it. It is also enormo
 
 ## What I am building
 
-I run a company called Beat the Clock, and I am building a product called Clockwork. Its current app is a lead-oriented CRM: it takes in requests, helps triage them, schedules follow-ups, and keeps quote and invoice work visible. Tock drafts some messages; configured acknowledgements and follow-ups can run automatically when channel and consent rules allow them. A deeper residential service workflow is the direction, but it is still in development.
+When I first wrote this, I was building [Clockwork](/portfolio/clockwork), a CRM for home-service teams. I stopped in November 2026. Each client needed their own problem solved, not one product.
 
-The owner still needs to see what was sent, what failed, and what needs a decision. It should work for him, not around him.
+So my company, [Beat the Clock](/portfolio/beat-the-clock), is consulting now. I find where a business loses time, then build the fix: a website that gets found in local search, an AI workflow that takes one recurring job off the owner's plate, or custom software. The owner asks in plain English, AI drafts it, and nothing goes live until he approves it. It should work for him, not around him.
+
+I also have a second project, [Patchwork](/portfolio/patchwork), where [Pedro Dias](https://pedrokdias.com) and I are partners. It finds what people build onto products they already own, and sizes that gap for brands and makers.
 
 ## The hard part was not the part I expected
 
@@ -65,7 +67,7 @@ Making it smart was not the hard part. Making it honest was.
 
 Most AI products are built so that there is always an answer. That is the default behavior, and in a chat window it is mostly harmless. Inside somebody’s business it is a disaster. If my software invents a price, promises a Thursday his calendar cannot cover, or claims it made him money it cannot trace to a real job, then it did not save him any time. It started a small fire in his name.
 
-For work that matches a company's rate card, a price can be calculated. For unmatched work, some current draft paths can include estimates; those are not verified company prices. An open calendar slot is not proof that a technician can make a visit. That is why the next version needs checked facts, action-specific permissions, and uncertainty that stays visible instead of being polished away.
+Clockwork is where I learned that. When a job matched a company's rate card, it could calculate the price. When a job did not match, some drafts could still include an estimate, and an estimate is not a verified company price. An open calendar slot was not proof that a technician could make the visit. What I took from it: check the facts, give permission one action at a time, and keep uncertainty visible instead of polishing it away.
 
 A contractor who gets burned once by software that lied to his customer in his name will never trust software again, and he would be right not to. Trust is not a feature of the product. Trust is the product.
 
@@ -78,10 +80,10 @@ A contractor who gets burned once by software that lied to his customer in his n
 
 ## Where I actually am
 
-I am 18. I just moved to Champaign to start at UIUC studying finance and data science. I have one product, no famous customers, and a fairly long list of things I have already been wrong about.
+I am 18. I am in my first year at UIUC, studying finance and data science. I have a consulting business, one hackathon win with Patchwork, no famous customers, and a fairly long list of things I have already been wrong about. One of them was thinking a single product would fit everyone.
 
-So take this for what it is. Not a prediction. A direction. I am pointing my optimism at people with trucks.
+So take this for what it is. Not a prediction. A direction. I am pointing my optimism at the people who do not have time to come get it.
 
 And I am keeping the website like this. The future should look like somebody was looking forward to it.
 
-If you run a trades business and any of this sounded like your Tuesday, I would genuinely like to hear about it. You can reach me through [this site](/contact), or see what I am building at [beatyourclock.com](https://www.beatyourclock.com).
+If you run a small business and any of this sounded like your Tuesday, I would genuinely like to hear about it. You can reach me through [this site](/contact), or see what I ship at [beatyourclock.com](https://beatyourclock.com).

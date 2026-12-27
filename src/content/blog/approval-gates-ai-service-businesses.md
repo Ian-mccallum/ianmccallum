@@ -2,6 +2,7 @@
 title: When should an AI assistant ask for approval?
 description: A practical way to decide what an AI assistant can draft, send, or promise inside a home-service business.
 publishedAt: 2026-09-29
+updatedAt: 2026-12-26
 author: Ian McCallum
 slug: approval-gates-ai-service-businesses
 socialImage: /images/ian-mccallum-headshot.jpg
@@ -12,7 +13,7 @@ schemaType: BlogPosting
 
 An AI assistant can write a plausible reply to a customer in seconds. That is useful. It is also the easy part. The harder question is whether the assistant should **send** the reply, and what the business has actually authorized it to say.
 
-I think about this while building [Clockwork](/portfolio/clockwork), a CRM for home-service teams. A message about a clogged drain is not merely a piece of text. It can become a price, an appointment, or a promise made in the owner's name. The approval rule has to follow the action, not the model's confidence.
+I ran into this while building [Clockwork](/portfolio/clockwork), a CRM for home-service teams that I worked on until November 2026. A message about a clogged drain is not merely a piece of text. It can become a price, an appointment, or a promise made in the owner's name. The approval rule has to follow the action, not the model's confidence.
 
 ## Separate drafting from doing
 
@@ -41,8 +42,10 @@ An approval screen is only part of the story. Once a message leaves, the busines
 
 This is why I care about outboxes, explicit failure states, and narrow permissions. They are not glamorous features, but they make it possible to answer a customer's question with evidence instead of a guess.
 
-## Where Clockwork is today
+## What Clockwork taught me
 
-Clockwork's current app is lead-oriented. It handles intake and follow-up work, includes quote and invoice workflows, and mixes human-reviewed drafts with configured automatic messages. Matching rate-card work can use deterministic pricing; unmatched quote drafts can still contain unverified estimates. The deeper residential service loop I want to build is still in development.
+Clockwork handled intake, follow-ups, quotes and invoices, and mixed human-reviewed drafts with configured automatic messages. Work that matched a rate card could get a calculated price; unmatched quote drafts could still contain unverified estimates. The deeper residential service workflow I planned was never finished.
+
+[Beat the Clock](/portfolio/beat-the-clock) is consulting now, and a client's website is a case where I do want the click. The client asks for a change, AI drafts it, and nothing goes live until they approve it.
 
 The lesson from that work is not that every AI message needs a human click. It is that the permission to act should be as specific as the consequence of acting. Start with what the business can verify, make uncertainty visible, and expand automation only where the result can be checked.

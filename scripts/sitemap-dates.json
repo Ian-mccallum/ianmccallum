@@ -74,8 +74,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "e5fd6fe0dcaf251908504f6087033843bdade314a93ac02363c5458ef4e914a0",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "e22b5b3844a732ab9efe7691aa01e3e39f3c2e1917d3c7be00b546970760d2d6",
+    "lastmod": "2026-12-27T03:58:01.000Z"
   },
   "/blog/approval-gates-ai-service-businesses": {
     "files": [
@@ -85,8 +85,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "de108733e45f8f488693b0e43dd66a03a320acab564b3739b39edf14d8763bcc",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "48f6808a627b0b72543a89efc7ea7408e0b89e3314d14109cbb31e478c759c1c",
+    "lastmod": "2026-12-27T03:58:01.000Z"
   },
   "/blog": {
     "files": [
@@ -94,8 +94,8 @@
       "src/content/blog/2007-thought-the-future-would-be-beautiful.md",
       "src/content/blog/approval-gates-ai-service-businesses.md"
     ],
-    "fingerprint": "9ae52366de01d7a2fe1c1bee87368c6934ab221305ebf69ad4f31adbb5c737bd",
-    "lastmod": "2026-12-26T20:34:46.000Z"
+    "fingerprint": "c781d4c8fa1ca885f0a29e819abcab9c789ed54418afd70d182889eca68ce762",
+    "lastmod": "2026-12-27T03:58:01.000Z"
   },
   "/portfolio/beat-the-clock": {
     "files": [
