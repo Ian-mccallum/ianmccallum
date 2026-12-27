@@ -112,7 +112,7 @@ test('project pages show the client in their own words and lead to the next proj
   }
   const patchwork = main('dist/portfolio/patchwork/index.html');
   assert.match(patchwork, /\/images\/kearney\.svg/);
-  assert.match(patchwork, /Pedro Dias and I are partners\./);
+  assert.match(patchwork, /<a href="https:\/\/pedrokdias\.com"[^>]*>Pedro Dias<\/a> and I are partners\./);
   assert.match(main('dist/portfolio/beat-the-clock/index.html'), /data-approval-demo[^>]*hidden/);
 });
 

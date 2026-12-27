@@ -54,7 +54,7 @@ const facts = [
                 <div><blockquote>“{quote.excerpt}”</blockquote><figcaption>{quote.name}, {quote.role}</figcaption></div>
               </figure>
             )}
-            {d.win && <div class="project-win"><strong>{d.win.place}</strong><span>{d.win.event}</span>{d.win.logo && <img src={d.win.logo} alt={d.win.logoAlt} width="165" height="18" />}{d.win.credit && <span>{d.win.credit}</span>}</div>}
+            {d.win && <div class="project-win"><strong>{d.win.place}</strong><span>{d.win.event}</span>{d.win.logo && <img src={d.win.logo} alt={d.win.logoAlt} width="165" height="18" />}{d.win.partner && <span><a href={d.win.partner.href} target="_blank" rel="noopener">{d.win.partner.name}</a> and I are partners.</span>}</div>}
             {d.work && <div class="project-work"><h2>{d.dateRange?.endsWith('Present') ? 'What I do' : 'What I did'}</h2><p>{d.work}</p></div>}
             {d.bookACall && <a class="aero-button aero-button--secondary project-book" href="https://meet.ianmccallum.com">{d.category === 'Client Work' ? 'Want one like this? Book a call' : 'Book a call'}</a>}
           </div>

@@ -23,7 +23,9 @@ win:
   event: Kearney PERLab x Velocity AI Hackathon
   logo: /images/kearney.svg
   logoAlt: Kearney
-  credit: Pedro Dias and I are partners.
+  partner:
+    name: Pedro Dias
+    href: https://pedrokdias.com
 bookACall: false
 featuredOrder: 1
 evidence: First place at the Kearney PERLab x Velocity AI Hackathon, November 14 to 15, 2026.

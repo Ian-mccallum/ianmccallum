@@ -23,7 +23,7 @@ const projects = defineCollection({
     websiteLabel: z.string().default('Visit site'),
     work: z.string().optional(),
     steps: z.array(z.object({ name: z.enum(['Find', 'Size', 'Fit']), text: z.string() })).default([]),
-    win: z.object({ place: z.string(), event: z.string(), logo: z.string().optional(), logoAlt: z.string().optional(), credit: z.string().optional() }).optional(),
+    win: z.object({ place: z.string(), event: z.string(), logo: z.string().optional(), logoAlt: z.string().optional(), partner: z.object({ name: z.string(), href: z.url() }).optional() }).optional(),
     bookACall: z.boolean().default(true),
     media: z.string().optional(),
     poster: z.string().optional(),
