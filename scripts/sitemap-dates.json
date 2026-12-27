@@ -20,8 +20,8 @@
       "src/components/seo/Headshot.astro",
       "public/images/ian-mccallum-headshot.jpg"
     ],
-    "fingerprint": "552cef26a190dd9da74bca60e796d80b7200c51e7276e322cd8a1fc2691eb075",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "50709209a6e0af06aaa8a1d3ba09620a25c46efba2aa7a8c1e75e7b291d79ed3",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/cv": {
     "files": [
@@ -105,8 +105,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "5196cbb2d5d43e58b301196bc8ede114b11f6b20bf4c9af0996bffd526207ff3",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "f7954783b862bde0fa909b0ae227a3f15f187ae935b3d1daa4da40a652fc74b4",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/clockwork": {
     "files": [
@@ -116,8 +116,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "da56576c8f22e87464c59146c08eb6a814b1176977db2094452e829bc1e445b3",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "f25d845b469b082f717baf63af28c81708ec0797865ebb5695b7adc8b2337fb0",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/fortivus-academy": {
     "files": [
@@ -127,8 +127,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "b73618607f280efb5f5fbfb4c33458c76f35765b89a5d54e5c119a8c061341a6",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "e3c77a0ea17e5f2741c71328d369c3a534a8dbd6bd7aa8991fb3b010ace436ee",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/imanol-villagomez": {
     "files": [
@@ -138,8 +138,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "f4285216b459a021e90ab2f5006712a8e6e6b22ef511c28dba01e0d9422d1c0c",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "0d26ef92787f99b942f2aaadebaed23eaaab357e430272811dffe37e4975965c",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/luminate": {
     "files": [
@@ -149,8 +149,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "0a4c22358d3f717e8d19c217d902f3341e0d92e7420d5211ce0cda1d3608dbe5",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "3ed12c44e6773e6dc08ea7d303a2ecd89a142bbef4e662bbba73bbc5774b0db3",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/nics-marketing": {
     "files": [
@@ -160,8 +160,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "cc5bf2103fda819d36ac65589282082e32694560495026c3f09a6e13514cc695",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "4308de1fbd822bbf3f64cf3025f309b6eee4b3639027f7328e93f4619c12fcfd",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/patchwork": {
     "files": [
@@ -171,8 +171,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "406da097c5f419619dd205e5d1bb4bbbfe5b532a6ab06950e2660ebdc7e06245",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "5551b4ea18de18fce1bab4b22e2e572e0f7e40b288d146bc05d45aa1773bc4a7",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/tmm-photography": {
     "files": [
@@ -182,8 +182,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "5793b616051942a94880f4a0bc41f1d7e0df599595edec2254db56f88ee5f09a",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "c03c1e49f75d37b84b8279ac6dc7a3c664b5958c8ed23074767cc06852576f05",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/vokel": {
     "files": [
@@ -193,8 +193,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "feb2a29e9f4443b4ba1d31b7395f23582d3e4fccce5af6836f9b6394efe54b5f",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "ac7fbef8dabe495f96366c5b438cb56bd083cfbe1b4696669f39c3d3d3d66fc5",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio": {
     "files": [
@@ -209,7 +209,7 @@
       "src/content/projects/tmm-photography.md",
       "src/content/projects/vokel.md"
     ],
-    "fingerprint": "2ca1320d86c1d1cf6eb5267451ad85d7d51b7239755e38c04bdd79f84162faf8",
-    "lastmod": "2026-12-27T01:50:17.000Z"
+    "fingerprint": "d39d8f5fc96c750257cbd17ce2568c3e99ecf13368a548b6f7bc8e97d587c514",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   }
 }
