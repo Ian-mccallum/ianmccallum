@@ -6,8 +6,12 @@ role: Architect & Sole Engineer
 dateRange: Late 2025 – 2026
 summary: A lead-oriented CRM for home-service teams, with AI-assisted intake, follow-up, quote review, and invoice workflows.
 seoTitle: 'Clockwork: AI-Assisted CRM for Trades | Ian McCallum'
+label: AI operations software
+logo: ../../assets/images/projects/clockwork-logo.webp
+archived: true
+bookACall: false
 technologies: [Python, LLM integration, Prompt engineering, Multi-tenant SaaS, Messaging, Payments]
-featuredOrder: 2
+featuredOrder: 9
 evidence: Implemented intake, follow-up, quote review, invoice, and outbox mechanisms before Beat the Clock moved to consulting in November 2026.
 decisions:
   - Rate-card matches use deterministic prices; unmatched quote drafts can contain unverified estimates.

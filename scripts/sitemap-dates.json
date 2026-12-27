@@ -8,8 +8,8 @@
       "src/components/seo/Headshot.astro",
       "public/images/ian-mccallum-headshot.jpg"
     ],
-    "fingerprint": "be3d3a80420982eddf935fa677dca4df57e282d3fb7b1218dead2b5c5434fe33",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "0b104fd64416dde055626c9dca76d0f72d0bb846cd394fa74ff78e1336126502",
+    "lastmod": "2026-12-27T01:58:43.000Z"
   },
   "/about": {
     "files": [
@@ -20,8 +20,8 @@
       "src/components/seo/Headshot.astro",
       "public/images/ian-mccallum-headshot.jpg"
     ],
-    "fingerprint": "e6481c786a546512798c7cef8040daee0d1b1b6951188e38d4ea8f0153afd929",
-    "lastmod": "2026-10-18T03:55:27.000Z"
+    "fingerprint": "cb63145fc58ff2651c0e767521db31f9a6320d8f3f8f76a7dff0984967dd989f",
+    "lastmod": "2026-12-27T01:58:43.000Z"
   },
   "/cv": {
     "files": [
@@ -30,8 +30,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "630d8d3ec37bf5614f1c2fcf01f2226d7107c6831a1662123b6f39f108fd2186",
-    "lastmod": "2026-10-18T03:55:27.000Z"
+    "fingerprint": "ed690064ab88131dbc20b39489e7992bd3f088634530fecee40a283abb2539a8",
+    "lastmod": "2026-12-27T02:05:30.000Z"
   },
   "/contact": {
     "files": [
@@ -40,8 +40,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "45948ab4b824098a78c42fe41ed6da2c21081c5530e89a711fc60d7d145c6a6c",
-    "lastmod": "2026-10-21T04:00:39.000Z"
+    "fingerprint": "fc9d6f961ecb36388145f24d47a6ff6b7abbbfff3c725185a11662fce8bfc6b3",
+    "lastmod": "2026-12-27T01:50:17.000Z"
   },
   "/photos": {
     "files": [
@@ -52,8 +52,8 @@
       "src/components/content/PhotoGallery.astro",
       "src/data/photos.ts"
     ],
-    "fingerprint": "62aad3374b0ec27e9d46ec02ed86c0d39814e9b4b42aba39b12630bb03b8d9c8",
-    "lastmod": "2026-10-21T04:00:39.000Z"
+    "fingerprint": "51d9c8a9665b72a9abe57277425e41cbf077bea5ed8d5c4a71520cebf34595af",
+    "lastmod": "2026-12-27T01:50:17.000Z"
   },
   "/testimonials": {
     "files": [
@@ -63,8 +63,8 @@
       "src/data/social.ts",
       "src/data/testimonials.ts"
     ],
-    "fingerprint": "25dd603cd78397bf4b29d83d5c7d8c597e7b8894c7221a13c8815906a7786b51",
-    "lastmod": "2026-10-18T03:55:27.000Z"
+    "fingerprint": "5bdb6f3eafb812fe93534dd64816e0c1ed38b7ed279cbfa14deab64ba1dd58cf",
+    "lastmod": "2026-12-27T01:50:17.000Z"
   },
   "/blog/2007-thought-the-future-would-be-beautiful": {
     "files": [
@@ -74,8 +74,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "ac408c45776551f5bedf3a6526f2e530f9a69b4b655af0f3644e826e28ee228b",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "e5fd6fe0dcaf251908504f6087033843bdade314a93ac02363c5458ef4e914a0",
+    "lastmod": "2026-12-27T01:50:17.000Z"
   },
   "/blog/approval-gates-ai-service-businesses": {
     "files": [
@@ -85,8 +85,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "660f216a2fd3cc2332c140b35c4d61514f48806ae7c7d6049a8a089526452908",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "de108733e45f8f488693b0e43dd66a03a320acab564b3739b39edf14d8763bcc",
+    "lastmod": "2026-12-27T01:50:17.000Z"
   },
   "/blog": {
     "files": [
@@ -94,8 +94,8 @@
       "src/content/blog/2007-thought-the-future-would-be-beautiful.md",
       "src/content/blog/approval-gates-ai-service-businesses.md"
     ],
-    "fingerprint": "61d375b6dc10310c19905de134c7764fd2afdac4ac823b4a3e3246165c4f2b67",
-    "lastmod": "2026-10-06T20:41:54.000Z"
+    "fingerprint": "9ae52366de01d7a2fe1c1bee87368c6934ab221305ebf69ad4f31adbb5c737bd",
+    "lastmod": "2026-12-26T20:34:46.000Z"
   },
   "/portfolio/beat-the-clock": {
     "files": [
@@ -105,8 +105,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "a9b98493e134daee923fd0439ed45ac970bef94dd8ea83879a8b6465f2e9cbf5",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "f7954783b862bde0fa909b0ae227a3f15f187ae935b3d1daa4da40a652fc74b4",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/clockwork": {
     "files": [
@@ -116,8 +116,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "d8eabec792fdd635d9b5d474101e0fb92c2397486ddafc413ff71d62e620a7a9",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "f25d845b469b082f717baf63af28c81708ec0797865ebb5695b7adc8b2337fb0",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/fortivus-academy": {
     "files": [
@@ -127,8 +127,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "398d9da248bbfda5486a50cdf9e94d2b9c4a6b15a387bcb96306964ff8a4e896",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "e3c77a0ea17e5f2741c71328d369c3a534a8dbd6bd7aa8991fb3b010ace436ee",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/imanol-villagomez": {
     "files": [
@@ -138,8 +138,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "208a8df0f5c711b1f11bf49b99403fce02a912c0f06d713a9bd9f5c7c40db2bd",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "0d26ef92787f99b942f2aaadebaed23eaaab357e430272811dffe37e4975965c",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/luminate": {
     "files": [
@@ -149,8 +149,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "8863dc4fce181ca9d0ee57e821cfe5c12c9890a622862b79df59d23ae76d8d60",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "3ed12c44e6773e6dc08ea7d303a2ecd89a142bbef4e662bbba73bbc5774b0db3",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/nics-marketing": {
     "files": [
@@ -160,8 +160,19 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "1e71cb9d3c8fd0d5797dbcd633a48e3fb14d3a534bedf821b6e48e9342ce35dc",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "4308de1fbd822bbf3f64cf3025f309b6eee4b3639027f7328e93f4619c12fcfd",
+    "lastmod": "2026-12-27T01:54:18.000Z"
+  },
+  "/portfolio/patchwork": {
+    "files": [
+      "src/content/projects/patchwork.md",
+      "src/pages/portfolio/[slug].astro",
+      "src/data/identity.ts",
+      "src/data/profile.ts",
+      "src/data/social.ts"
+    ],
+    "fingerprint": "5551b4ea18de18fce1bab4b22e2e572e0f7e40b288d146bc05d45aa1773bc4a7",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/tmm-photography": {
     "files": [
@@ -171,8 +182,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "4dee5e6481401a108a74a1c2971f3d6b74d08d95d3489fb2c41a8efd311f4fab",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "c03c1e49f75d37b84b8279ac6dc7a3c664b5958c8ed23074767cc06852576f05",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio/vokel": {
     "files": [
@@ -182,8 +193,8 @@
       "src/data/profile.ts",
       "src/data/social.ts"
     ],
-    "fingerprint": "d7ba0569ff70b0aaad6750548b89374f5512c1b0da99a3fd95dfed37caba8ff5",
-    "lastmod": "2026-10-18T03:55:55.000Z"
+    "fingerprint": "ac7fbef8dabe495f96366c5b438cb56bd083cfbe1b4696669f39c3d3d3d66fc5",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   },
   "/portfolio": {
     "files": [
@@ -194,10 +205,11 @@
       "src/content/projects/imanol-villagomez.md",
       "src/content/projects/luminate.md",
       "src/content/projects/nics-marketing.md",
+      "src/content/projects/patchwork.md",
       "src/content/projects/tmm-photography.md",
       "src/content/projects/vokel.md"
     ],
-    "fingerprint": "a7b14691a5df3fe3dab29feed00edea766cb7dcef82d313b1fc7649e9f1656d7",
-    "lastmod": "2026-10-08T00:19:47.000Z"
+    "fingerprint": "d39d8f5fc96c750257cbd17ce2568c3e99ecf13368a548b6f7bc8e97d587c514",
+    "lastmod": "2026-12-27T01:54:18.000Z"
   }
 }

@@ -5,8 +5,8 @@ import AxeBuilder from '@axe-core/playwright';
 const baseURL = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const launchOptions = existsSync(chrome) ? { headless: true, executablePath: chrome } : { headless: true };
-const routes = ['/', '/about', '/portfolio', '/portfolio/clockwork', '/cv', '/cv?mode=corporate', '/photos', '/testimonials', '/contact', '/thank-you', '/blog', '/blog/2007-thought-the-future-would-be-beautiful'];
-const widths = [360, 390, 768, 1024, 1440];
+const routes = ['/', '/about', '/portfolio', '/portfolio/patchwork', '/portfolio/beat-the-clock', '/portfolio/fortivus-academy', '/portfolio/clockwork', '/cv', '/cv?mode=corporate', '/photos', '/testimonials', '/contact', '/thank-you', '/blog', '/blog/2007-thought-the-future-would-be-beautiful'];
+const widths = [320, 360, 390, 768, 1024, 1440];
 const reviewDir = '.impeccable/review';
 mkdirSync(reviewDir, { recursive: true });
 
@@ -143,6 +143,76 @@ await page.click('[data-window-frame] .window-control--close');
 await page.waitForURL(`${baseURL}/`);
 findings.interactions.push('multi-window open/focus/drag/minimize/restore/maximize/close, dynamic email/gallery hydration, Start/Escape, direct-route controls, close-to-home');
 
+// Home: the story link opens About over Home with the story unfolded.
+await page.goto(`${baseURL}/`, { waitUntil: 'networkidle' });
+await page.getByRole('link', { name: 'Read my story' }).press('Enter');
+const aboutWindow = page.locator('[data-window-route="/about"]');
+await aboutWindow.waitFor();
+if (!(await aboutWindow.locator('details.story').evaluate((story) => story.open))) failures.push('Read my story left the story folded');
+if (new URL(page.url()).pathname !== '/') failures.push('Read my story replaced Home');
+findings.interactions.push('Read my story opens About with the story unfolded');
+
+// Portfolio: two views, and projects that open over it as their own windows.
+await page.goto(`${baseURL}/portfolio`, { waitUntil: 'networkidle' });
+const cards = page.locator('.portfolio-icons');
+const details = page.locator('.explorer');
+if (!(await cards.isVisible()) || await details.isVisible()) failures.push('Portfolio did not open in Large icons');
+await page.getByRole('radio', { name: 'Large icons' }).focus();
+await page.keyboard.press('ArrowRight');
+if (await cards.isVisible() || !(await details.isVisible())) failures.push('arrow key did not switch Portfolio to Details');
+await page.keyboard.press('ArrowLeft');
+const card = page.locator('.project-card[href="/portfolio/beat-the-clock"]');
+const projectWindow = page.locator('[data-window-route="/portfolio/beat-the-clock"]');
+const holdsFocus = (locator) => locator.evaluate((element) => element.contains(document.activeElement));
+await card.press('Enter');
+await projectWindow.waitFor();
+if (!(await holdsFocus(projectWindow))) failures.push('keyboard focus stayed behind the window it opened');
+await projectWindow.locator('.window-control--close').press('Enter');
+if (!(await holdsFocus(card))) failures.push('closing a project window did not return focus to its card');
+await card.click();
+await projectWindow.waitFor();
+if (new URL(page.url()).pathname !== '/portfolio' || await page.locator('[data-window-frame]').count() !== 2) failures.push('project did not open as a second window over Portfolio');
+const approval = projectWindow.locator('[data-approval-demo]');
+// The page's own images may still be arriving; anything else would be the demo sending.
+const sent = [];
+const watchRequests = (request) => { if (!['image', 'media', 'font'].includes(request.resourceType())) sent.push(`${request.method()} ${request.url()}`); };
+page.on('request', watchRequests);
+await approval.getByRole('button', { name: 'Allow' }).focus();
+await page.keyboard.press('Enter');
+if (await approval.getAttribute('data-step') !== 'sent') failures.push('approval demo did not answer the keyboard');
+if (!(await approval.getByRole('button', { name: 'Try again' }).evaluate((button) => button === document.activeElement))) failures.push('approval demo dropped keyboard focus');
+await page.keyboard.press('Enter');
+if (await approval.getAttribute('data-step') !== 'ask') failures.push('approval demo did not start over');
+await page.waitForTimeout(300);
+page.off('request', watchRequests);
+if (sent.length) failures.push(`approval demo made a request: ${sent.join(', ')}`);
+await projectWindow.locator('[data-window-minimize]').press('Enter');
+const projectTask = page.locator('[data-taskbar-route="/portfolio/beat-the-clock"]');
+if (!(await holdsFocus(projectTask))) failures.push('minimizing dropped keyboard focus');
+await projectTask.press('Enter');
+if (!(await holdsFocus(projectWindow))) failures.push('restoring from the taskbar left focus behind');
+await projectWindow.locator('.project-next a[href="/portfolio/fortivus-academy"]').click();
+await page.locator('[data-window-route="/portfolio/fortivus-academy"]').waitFor();
+findings.interactions.push('Portfolio views by keyboard, project windows over Portfolio, approval demo by keyboard with no request');
+
+// Start search: the best match opens on Enter, and an empty search says so.
+await page.goto(`${baseURL}/`, { waitUntil: 'networkidle' });
+await page.click('[data-start-button]');
+const search = page.locator('[data-start-search]');
+await search.fill('zzzz');
+if (!(await page.locator('[data-start-empty]').isVisible())) failures.push('Start search did not say that nothing matched');
+await search.fill('blog post');
+if (await page.locator('[data-start-group="blog"] [data-start-entry]:visible').count() < 2) failures.push('Start search joined a title and its label into one word');
+await search.fill('patchw');
+await search.press('Enter');
+await page.locator('[data-window-route="/portfolio/patchwork"]').waitFor();
+await page.click('[data-start-button]');
+if (await search.inputValue() !== '' || await page.locator('[data-start-group="projects"]').isVisible()) failures.push('Start kept the last search');
+await search.fill('resume');
+await search.press('Enter');
+await page.locator('[data-window-route="/cv"]').waitFor();
+findings.interactions.push('Start search across projects and pages, Enter to open, empty result');
+
 for (const route of routes) {
   await page.goto(`${baseURL}${route}`, { waitUntil: 'networkidle' });
   const results = await new AxeBuilder({ page }).analyze();
@@ -215,10 +285,10 @@ const phonePage = await phone.newPage();
 await phonePage.goto(`${baseURL}/`, { waitUntil: 'networkidle' });
 const tabs = await phonePage.evaluate(() => Array.from(document.querySelectorAll('.taskbar-pins .taskbar-item')).filter((item) => getComputedStyle(item).display !== 'none').map((item) => {
   const rect = item.getBoundingClientRect();
-  return { label: item.querySelector('span')?.textContent, labelShown: getComputedStyle(item.querySelector('span')).display !== 'none', width: rect.width, height: rect.height };
+  return { label: item.querySelector('span')?.textContent, labelShown: getComputedStyle(item.querySelector('span')).display !== 'none', labelSize: parseFloat(getComputedStyle(item.querySelector('span')).fontSize), width: rect.width, height: rect.height };
 }));
 if (tabs.map((tab) => tab.label).join() !== 'Home,About,Portfolio,CV,Contact') failures.push(`compact tab bar showed ${tabs.map((tab) => tab.label).join()}`);
-if (tabs.some((tab) => !tab.labelShown || tab.width < 44 || tab.height < 44)) failures.push(`compact tabs were unlabeled or under 44px: ${JSON.stringify(tabs)}`);
+if (tabs.some((tab) => !tab.labelShown || tab.labelSize < 12 || tab.width < 44 || tab.height < 44)) failures.push(`compact tabs were unlabeled or under 44px: ${JSON.stringify(tabs)}`);
 if (await phonePage.locator('[data-window-primary] .window-control--close').isVisible()) failures.push('compact Welcome window offered a close control');
 await phonePage.evaluate(() => window.scrollTo(0, 400));
 await phonePage.tap('.taskbar-item[data-taskbar-route="/"]');
@@ -233,6 +303,11 @@ if (await phonePage.locator('#start-menu').getAttribute('hidden') === null) fail
 await phonePage.goto(`${baseURL}/portfolio/clockwork`, { waitUntil: 'networkidle' });
 if (!(await phonePage.locator('.taskbar-item[data-taskbar-route="/portfolio"]').evaluate((item) => item.classList.contains('is-section')))) failures.push('nested project did not highlight its Portfolio tab');
 if (!(await phonePage.locator('.back-link[href="/portfolio"]').isVisible())) failures.push('nested project lacked its back link');
+await phonePage.tap('.window-control--close');
+await phonePage.waitForURL(`${baseURL}/portfolio`).catch(() => failures.push(`closing a project on a phone went to ${phonePage.url()}`));
+await phonePage.waitForLoadState('networkidle');
+await phonePage.tap('.project-card[href="/portfolio/patchwork"]');
+await phonePage.waitForURL(`${baseURL}/portfolio/patchwork`).catch(() => failures.push('phone project card did not open its page'));
 await phonePage.goto(`${baseURL}/photos`, { waitUntil: 'networkidle' });
 await phonePage.tap('[data-gallery-item="0"]');
 const lightboxOnTop = await phonePage.evaluate(() => {
@@ -275,10 +350,13 @@ const reduced = await browser.newContext({ viewport: { width: 390, height: 844 }
 const reducedPage = await reduced.newPage();
 await reducedPage.goto(baseURL, { waitUntil: 'networkidle' });
 if (await reducedPage.locator('[data-boot-overlay]').count()) failures.push('reduced-motion root retained boot overlay');
+// Phones show a still instead of the demo, so this needs the desktop layout.
+await reducedPage.setViewportSize({ width: 1024, height: 768 });
 await reducedPage.goto(`${baseURL}/portfolio/imanol-villagomez`, { waitUntil: 'networkidle' });
 await reducedPage.waitForTimeout(600);
 if (!(await reducedPage.locator('[data-project-video] video').evaluate((video) => video.paused))) failures.push('project demo moved for a reduced-motion visitor');
 if (await reducedPage.locator('[data-video-toggle]').getAttribute('aria-label') !== 'Play demo video') failures.push('reduced-motion demo did not offer Play');
+await reducedPage.setViewportSize({ width: 390, height: 844 });
 await reducedPage.goto(baseURL, { waitUntil: 'networkidle' });
 await reducedPage.screenshot({ path: `${reviewDir}/home-reduced-motion-390.png`, fullPage: true, animations: 'disabled' });
 await reduced.close();

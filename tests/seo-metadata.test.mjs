@@ -54,6 +54,6 @@ test('contact references the shared person and project previews use real project
   const contact = schemas(readPage(`${origin}/contact`)).find(node => node['@type'] === 'ContactPage');
   assert.equal(contact.mainEntity['@id'], `${origin}/#person`);
   const project = readPage(`${origin}/portfolio/beat-the-clock`);
-  assert.equal(meta(project, 'og:image')[0].content, `${origin}/media/projects/btcdemo.webp`);
+  assert.match(meta(project, 'og:image')[0].content, /^https:\/\/www\.ianmccallum\.com\/_astro\/beat-the-clock[^/]*$/);
   assert.equal(meta(readPage(`${origin}/`), 'og:image')[0].content, `${origin}/images/ian-mccallum-headshot.jpg`);
 });

@@ -173,7 +173,10 @@ window-control silhouette. Closing a secondary window removes it; closing a dire
 route returns home; closing the Home Welcome window minimizes it. Minimize and
 restore use the taskbar, and maximize toggles the comfortable reading size without
 changing URL. Desktop icons, the two-column Start menu, pinned taskbar apps, social
-tray, and contextual navigation are all real anchors.
+tray, and contextual navigation are all real anchors. Desktop icon labels sit on a
+dark plate, so they read over any part of the wallpaper.
+Keyboard focus follows the windows: into one when it opens, to its taskbar button
+when it minimizes, and back to the link that opened it when it closes.
 
 The root route opens with one session-scoped startup ritual, "First Light": on a
 water-blue sky with one off-axis lens flare, four motes in the water, violet,
@@ -188,16 +191,24 @@ need no visible skip control: Escape or a tap anywhere ends it early, it can be
 replayed from Start, and it is omitted under reduced motion. This is the authored focal sequence; routine desktop transitions stay
 brief.
 
+### Start search
+
+Search covers pages, projects, and published posts. Every typed word must begin a
+word in the entry, so "ai" finds AI and not "email", and "resume" finds the CV.
+Results replace the menu list, grouped under small labels. The best match is lit
+and marked Enter, and Enter opens it. When nothing matches, the menu says so.
+
 ### Compact taskbar and Start sheet
 
 On compact screens the taskbar is a labeled tab bar: Start, then Home, About,
 Portfolio, CV, and Contact, each an icon over a short label and at least 44px
 square. The current route takes the active-item glass. A nested route lights its
-section's tab. A page that lives only in Start lights the Start button. Choosing
+section's tab. A page that lives only in Start lights the Start button. Tab labels
+are never smaller than 12px. Choosing
 the tab already on screen returns to the top of the page instead of reloading.
 Start opens as a full-width sheet over a dim scrim that holds the page still. It
-marks the current page and drops the search field, which eight entries don't
-need. A tap on the scrim, Escape, or a return through the browser's back/forward
+marks the current page and drops the search field, which its short page list
+doesn't need. A tap on the scrim, Escape, or a return through the browser's back/forward
 cache closes it.
 
 ### Touch
@@ -205,8 +216,9 @@ cache closes it.
 Hover lift and highlight apply only where a pointer can hover, so a tap never
 leaves an element stuck in its hover state. Every touch control has its own
 pressed state. Controls opt out of double-tap zoom so repeated taps register.
-Nested routes open with Vista Explorer's round Back button, pointing at their
-index.
+Nested routes carry Vista Explorer's round Back button, pointing at their
+index: articles open with it, projects end with it. On a phone, the X on a
+project also returns to Portfolio.
 
 ### Apple screens
 
@@ -223,7 +235,8 @@ auto-linking and names itself for the Home Screen.
 Ian's original About stays whole, in his own voice, behind a Vista-style round
 "Read my full story" expander under the first answer on About. It is a native
 `<details>`, so it works without JavaScript and is searchable in the page. A
-link to `/about#story` opens it, and a "Hide my story" button at its end folds
+link to `/about#story` opens it, even without JavaScript, because the id sits
+inside the expander, and a "Hide my story" button at its end folds
 it back to the summary. The question-led answers above and below stay short.
 About reads like a feature, one section at a time in a single centered column.
 Only the passions spread out: the open story's card spans the full sheet and its
@@ -260,6 +273,45 @@ fades out briefly and settles back in with the window-arrival curve. Reduced
 motion swaps instantly. `/cv?mode=corporate` is a shareable link, and the
 visitor's last explicit choice is remembered. Print follows the visible mode.
 
+### Home
+
+The Welcome window answers four questions in order: who this is, what Ian is
+building, what to do next, and who he is beyond the work. Photo, name, and an intro;
+two project cards; then Book a call, all projects, and the CV. Those stay visible
+without scrolling at 1440 by 900. On a phone, Book a call stays on the first screen
+at 390 by 844, and the links the tab bar already offers drop away.
+
+"Beyond the work" sits under a hairline on the window's own surface, never in
+cards, so it stays quieter than the projects: one real photo of Ian and four short
+facts, each with a small line icon on an ink tile. The facts are cuts of the full
+story in `src/data/profile.ts`. "Read my story" opens About with the story unfolded.
+
+A card's picture keeps its headline readable. From 480px wide, compact cards show
+the whole picture, and two cards sit side by side as soon as both fit.
+
+### Portfolio and project pages
+
+Portfolio is an Explorer window with two views. Large icons is the default and the
+no-JavaScript view: two lead cards, then a tile per client site. Details is the
+table. The switch is a pair of real radio buttons handled in CSS. Phones get
+picture rows and no switch. Archived projects never get a card. They are one small
+link under the list, and nothing else in the site's own navigation points to them.
+
+A project link inside a desktop window opens as its own window over the one you
+were in. Every project page has the same order: logo, name, one line, and the way
+to the live thing; then the work beside proof; then the article; then All projects
+and the next project. Proof is a client's own words with their face, or an award
+with its real logo. A short quote is an exact cut of the full testimonial, marked
+with ellipses. Facts with nothing to say are left out, not filled. Partners and
+teams appear with their real logos. On phones, client work is shown on a phone.
+
+### Approval demo
+
+The Beat the Clock page lets a visitor try the approval step in a period permission
+prompt. It is labeled a demo, sends nothing, and stores nothing. Amber asks, green
+approves, blue holds, and each state also changes its icon and words. Focus follows
+the buttons as they change. Without JavaScript it is not shown.
+
 ### Cards, Explorer, and media
 
 Cards use a restrained glass wash, paired edge treatment, and low ambient lift.
@@ -270,7 +322,7 @@ buttons, arrow keys, or a swipe that follows the finger, and keeps focus inside
 itself. On compact screens the step buttons move beneath the photo, within thumb
 reach.
 
-Project demos play on their own: muted, looping, and inline, with no play button
+Project demos appear on desktop and play on their own: muted, looping, and inline, with no play button
 standing between the visitor and the work. They play only while on screen and
 pause when scrolled away, when the tab is hidden, or when their window is
 minimized. A small glass toggle in the corner pauses them, because moving content
@@ -294,7 +346,7 @@ video, and holds project demos on their poster. The background also honors data-
 - **Do** preserve direct links, Back/Forward, keyboard, print, and reduced-motion
   states as part of the design.
 - **Do** use right-sized local media with embedded origin or generation metadata.
-- **Do** keep precise Clockwork evidence legible inside the visual world.
+- **Do** lead with Patchwork, then Beat the Clock, everywhere projects are listed.
 
 ### Don't
 

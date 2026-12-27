@@ -1,0 +1,23 @@
+---
+// A sample of the approval step. It sends nothing; without JavaScript it stays hidden.
+---
+
+<section class="approval" data-approval-demo data-step="ask" aria-label="Demo: how my AI works" hidden>
+  <h2 class="approval__bar">Demo: how my AI works</h2>
+  <div class="approval__ask">
+    <svg aria-hidden="true" width="44" height="48" viewBox="0 0 44 48" fill="none" stroke="#fff"><path d="M22 2l18 6v14c0 12-8 20-18 24C12 42 4 34 4 22V8z" fill="#fff" fill-opacity=".2" stroke-width="2.5" /><path data-approval-mark stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M22 13v13M22 34v.5" /></svg>
+    <p role="status" data-approval-title>An AI wants to publish this change</p>
+  </div>
+  <div class="approval__body">
+    <p class="approval__request"><span>Client asks</span> Tell parents that summer sign-ups open June 1.</p>
+    <label class="approval__draft"><span>AI draft. Change anything you like.</span>
+      <textarea rows="4" autocomplete="off" data-approval-draft>Summer sign-ups open June 1. Pick your age group, choose a session, and we’ll email you what to bring.</textarea>
+    </label>
+    <div class="approval__actions">
+      <button class="aero-button" type="button" data-approval-step="sent">Allow</button>
+      <button class="aero-button aero-button--secondary" type="button" data-approval-step="held">Don’t publish</button>
+      <button class="aero-button aero-button--secondary" type="button" data-approval-step="ask" hidden>Try again</button>
+    </div>
+    <p class="approval__note" data-approval-note>Sample only. Nothing really publishes.</p>
+  </div>
+</section>

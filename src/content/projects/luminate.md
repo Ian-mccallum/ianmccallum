@@ -5,11 +5,19 @@ category: Entrepreneurship
 role: Lead Developer · Virtual Enterprise International
 dateRange: 2025 – 2026
 summary: An e-commerce storefront for a glow-in-the-dark sports brand with a playable rewards arcade.
+label: 1st place nationally
+logo: ../../assets/images/projects/luminate-logo.webp
+shot: ../../assets/images/projects/luminate.webp
+phoneShot: ../../assets/images/projects/luminate-phone.webp
+work: Designed, built and maintained the whole store, with three playable games inside.
+win:
+  place: 1st place nationally
+  event: 2026 E-Commerce Website, Virtual Enterprises International
 technologies: [E-commerce, JavaScript, Game design, Product design]
 website: https://luminate-eta.vercel.app
 media: /media/projects/luminate.mp4
 poster: /media/projects/luminate.webp
-featuredOrder: 7
+featuredOrder: 4
 evidence: First place in the 2025 Midwest and 2026 National E-Commerce Website competitions, with more than 500 firms competing nationally.
 awards:
   - 1st Place — 2026 National E-Commerce Website, Virtual Enterprises International (more than 500 competing firms)

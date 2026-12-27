@@ -1,21 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
 import WindowPageLayout from '../../layouts/WindowPageLayout.astro';
 import Icon from '../../components/aero/Icon.astro';
-const projects = (await getCollection('projects')).sort((a, b) => a.data.featuredOrder - b.data.featuredOrder);
+import ProjectCard from '../../components/content/ProjectCard.astro';
+import { projects, leadProjects, moreProjects, archivedProjects } from '../../data/projects';
 const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Ian McCallum Portfolio', url: 'https://www.ianmccallum.com/portfolio', hasPart: projects.map((project) => ({ '@type': 'CreativeWork', name: project.data.name, url: `https://www.ianmccallum.com/portfolio/${project.data.slug}` })) };
 ---
 
-<WindowPageLayout title="Ian McCallum Portfolio | AI, Client & Creative Work" description="Explore Beat the Clock, Clockwork, shipped client websites, Luminate, and creative work by Ian McCallum." windowTitle="Portfolio" icon="portfolio" schema={schema}>
-  <div class="page-sheet">
+<WindowPageLayout title="Ian McCallum Portfolio | AI, Client & Creative Work" description="Explore Patchwork, Beat the Clock, shipped client websites, Luminate, and creative work by Ian McCallum." windowTitle="Portfolio" icon="portfolio" status={`${leadProjects.length} main projects, ${moreProjects.length} more`} schema={schema}>
+  <div class="page-sheet portfolio">
     <h1>Projects built to do real work</h1>
-    <p class="page-intro">Beat the Clock and Clockwork sit beside shipped client sites, award-winning entrepreneurship, and creative production. Open a project for the evidence and decisions behind it.</p>
-    <div class="explorer" role="region" aria-label="Project Explorer" tabindex="0">
-      <div class="explorer__toolbar"><span>{projects.length} projects</span><span>Choose a project to open its property sheet</span></div>
+    {/* Radios, so the view switch works from the keyboard and needs no script. */}
+    <fieldset class="view-switch">
+      <legend class="sr-only">View</legend>
+      <label><input type="radio" name="portfolio-view" value="icons" checked />Large icons</label>
+      <label><input type="radio" name="portfolio-view" value="details" />Details</label>
+    </fieldset>
+    <div class="portfolio-icons">
+      <div class="portfolio-leads">{leadProjects.map((project) => <ProjectCard project={project} lead />)}</div>
+      <h2>Client sites and more</h2>
+      <div class="portfolio-tiles">{moreProjects.map((project) => <ProjectCard project={project} />)}</div>
+    </div>
+    <div class="explorer" role="region" aria-label="Project details" tabindex="0">
       <table class="project-list">
         <thead><tr><th>Name</th><th>Category</th><th>Role</th><th>Evidence</th></tr></thead>
-        <tbody>{projects.map((project) => <tr><td data-label="Name"><div class="project-name"><Icon name="project" size={28} /><a href={`/portfolio/${project.data.slug}`}>{project.data.name}</a></div></td><td data-label="Category">{project.data.category}</td><td data-label="Role">{project.data.role}</td><td class="project-summary" data-label="Evidence">{project.data.evidence}</td></tr>)}</tbody>
+        <tbody>{projects.map(({ data }) => <tr><td><div class="project-name"><Icon name="project" size={28} /><a href={`/portfolio/${data.slug}`} data-window-link>{data.name}</a></div></td><td>{data.category}</td><td>{data.role}</td><td class="project-summary">{data.evidence}</td></tr>)}</tbody>
       </table>
     </div>
+    {archivedProjects.map(({ data }) => <a class="portfolio-archive" href={`/portfolio/${data.slug}`} data-window-link><Icon name="project" size={24} />Archive: {data.name}</a>)}
   </div>
 </WindowPageLayout>

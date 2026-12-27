@@ -11,6 +11,13 @@ origin when no generative prompt exists.
 - The Aero background poster is a frame derived from the pre-existing background
   video. The background MP4 is an H.264 4:2:0 re-encode of the original, which
   used a 4:4:4 profile that Safari cannot decode.
+- Project screenshots in `src/assets/images/projects/` were captured on 2026-12-26
+  from each project's own public site, at desktop and phone size. The Vokel image
+  and logo come from Ian's own YouTube channel. Project logos come from the same
+  public sites. Each file's `.json` sidecar names its source.
+- `public/images/kearney.svg` is Kearney's own logo, shown beside the Kearney PERLab x
+  Velocity AI Hackathon win. The mark belongs to Kearney.
+- `public/media/projects/btcdemo.mp4` and its poster are kept but no longer shown.
 - Project posters are the first frames of their matching demo videos, at native
   width, so playback starts without a visible jump.
 - Icons are direct conversions of the 256px frame in the same-named legacy ICO
@@ -42,7 +49,7 @@ same visual world.
 From the repository root:
 
 ```bash
-node /Users/ianmccallum/.agents/skills/impeccable/scripts/embed-prompt.mjs --scan public/icons public/favicon.png public/images public/media src/assets/images/photos
+node /Users/ianmccallum/.agents/skills/impeccable/scripts/embed-prompt.mjs --scan public/icons public/favicon.png public/images public/media src/assets/images/photos src/assets/images/projects
 ```
 
 The command should report zero missing rasters. Generated `dist/` images are not

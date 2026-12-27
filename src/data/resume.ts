@@ -11,8 +11,10 @@ export interface ResumeEntry {
 
 export interface ResumeProject {
   title: string;
-  href: string;
+  href?: string;
   stack: string;
+  /** Named right after `stack`, linked to their own site. */
+  partner?: { name: string; href: string };
   date: string;
   points: string[];
 }
@@ -97,14 +99,14 @@ export const resume: Resume = {
   ],
   projects: [
     {
-      title: 'Clockwork — AI Operations Platform',
-      href: '/portfolio/clockwork',
-      stack: 'Python, React, JavaScript, LLM APIs',
-      date: 'Late 2025 – 2026',
+      title: 'Patchwork',
+      href: '/portfolio/patchwork',
+      stack: 'Partners with',
+      partner: { name: 'Pedro Dias', href: 'https://pedrokdias.com' },
+      date: 'Nov 2026 – Present',
       points: [
-        'Designed the product around an approval-gated agent: every message is drafted for the owner to approve, and the agent earns permission to send a message type on its own only after enough drafts pass unedited — revocable in one tap.',
-        'Separated deterministic pricing from model output so quotes compute from each customer\'s own rate card, eliminating a class of AI failure where a hallucinated number costs real money.',
-        'Wrote a ten-rule voice specification for the agent and enforced it in the test suite (any violation fails the build), and architected multi-tenant support with strict data isolation between locations.',
+        'Finds what owners build onto their products, sizes what that gap could be worth, and shows who could make it.',
+        'Won **1st Place** at the Kearney PERLab x Velocity AI Hackathon (November 14–15, 2026).',
       ],
     },
     {
@@ -116,6 +118,15 @@ export const resume: Resume = {
         'Rebuilt the consulting site end to end: a cursor-following 3D alarm clock hero, three client case studies, and a project intake form that records scope, budget, and timeline.',
       ],
     },
+    {
+      title: 'Clockwork (archived)',
+      stack: 'Python, React, JavaScript, LLM APIs',
+      date: 'Late 2025 – 2026',
+      points: [
+        'Built an approval-gated AI platform for trades, with quotes computed from each customer\'s own rate card, not model output.',
+        'Wrote a ten-rule voice specification for the agent and enforced it in the test suite: any violation fails the build.',
+      ],
+    },
   ],
   skills: [
     { label: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS'] },
@@ -124,7 +135,7 @@ export const resume: Resume = {
     { label: 'Integrations', items: ['Messaging/SMS', 'payments', 'scheduling', 'invoicing'] },
   ],
   honors: [
-    { label: 'Awards', items: ['1st Place National & 1st Place Midwest Regional, E-Commerce Website (VEI)', 'Illinois State Scholar', 'AP Scholar with Distinction', 'Magna Cum Laude', 'Seal of Biliteracy'] },
+    { label: 'Awards', items: ['1st Place, Kearney PERLab x Velocity AI Hackathon', '1st Place National & 1st Place Midwest Regional, E-Commerce Website (VEI)', 'Illinois State Scholar', 'AP Scholar with Distinction', 'Magna Cum Laude', 'Seal of Biliteracy'] },
     { label: 'Activities', items: ['National Honor Society', 'UNICEF Club, Board Member', 'Youth Soccer Referee (2021–2024)'] },
     { label: 'Additional Work', items: ['Target, Food Dept. (2024–Present)', 'Coldwell Banker Dan Firks, Real Estate Runner (Summer 2025)'] },
   ],

@@ -1,0 +1,18 @@
+---
+// The public site as a still. Compact screens get the site's own phone view.
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { COMPACT_QUERY } from '../../scripts/viewport';
+interface Props { shot: ImageMetadata; phoneShot?: ImageMetadata; name: string; compactOnly?: boolean }
+const { shot, phoneShot, name, compactOnly = false } = Astro.props;
+const phone = phoneShot && await getImage({ src: phoneShot, widths: [240, 400, 585], sizes: '190px', format: 'webp' });
+---
+
+<figure class:list={['project-shot', { 'project-shot--phone': phone, 'project-shot--compact-only': compactOnly }]}>
+  {compactOnly && phoneShot
+    ? <Image src={phoneShot} alt={`${name} on a phone`} widths={[240, 400, 585]} sizes="190px" loading="lazy" />
+    : <picture>
+      {phone && <source media={COMPACT_QUERY} srcset={phone.srcSet.attribute} sizes="190px" width={phoneShot.width} height={phoneShot.height} />}
+      <Image src={shot} alt={`${name} home page`} widths={[480, 800, 1280, 1600]} sizes="(max-width: 760px) 92vw, 640px" loading="eager" />
+    </picture>}
+</figure>

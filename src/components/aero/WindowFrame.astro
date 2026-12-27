@@ -7,8 +7,11 @@ interface Props {
   reading?: boolean;
   path: string;
   restored?: boolean;
+  status?: string;
 }
-const { title, icon, reading = false, path, restored = false } = Astro.props;
+const { title, icon, reading = false, path, restored = false, status = title } = Astro.props;
+// A project belongs to Portfolio; every other page's window closes to Home.
+const closeHref = path.startsWith('/portfolio/') ? '/portfolio' : '/';
 ---
 
 <section
@@ -18,7 +21,7 @@ const { title, icon, reading = false, path, restored = false } = Astro.props;
   data-window-route={path}
   aria-label={`${title} window`}
 >
-  <Titlebar title={title} icon={icon} />
+  <Titlebar title={title} icon={icon} closeHref={closeHref} />
   <div class="window-frame__body" tabindex="0" aria-label={`${title} content`}><slot /></div>
-  <div class="window-statusbar"><span>{title}</span><span class="window-statusbar__grip" aria-hidden="true"></span></div>
+  <div class="window-statusbar"><span>{status}</span><span class="window-statusbar__grip" aria-hidden="true"></span></div>
 </section>

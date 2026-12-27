@@ -84,8 +84,12 @@ See [Architecture](docs/ARCHITECTURE.md), [Deployment](docs/DEPLOYMENT.md), and
 ### Add a project
 
 Create `src/content/projects/<slug>.md` and satisfy the schema in
-`src/content.config.ts`. The collection automatically publishes the Explorer row
-and `/portfolio/<slug>` case-study route. Optional demos belong in
+`src/content.config.ts`. Put its logo, desktop screenshot, and phone screenshot in
+`src/assets/images/projects/`. The collection automatically publishes the Portfolio
+card and Details row, the Start search entry, and the `/portfolio/<slug>` route.
+`featuredOrder` 1 and 2 are the lead cards on Home and Portfolio. `archived: true` moves a
+project to the small Archive link. A client quote appears once its entry in
+`src/data/testimonials.ts` names the project. Optional demos belong in
 `public/media/projects/` as H.264 4:2:0 MP4 with faststart, plus a WebP poster
 that is the video's own first frame at native width. Demos load when they come on
 screen and play muted and looping, with a pause toggle. Keep them silent.

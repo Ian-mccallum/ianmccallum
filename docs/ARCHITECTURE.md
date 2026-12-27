@@ -43,8 +43,10 @@ same modules without duplicate listeners.
 Astro's current `glob()` loaders in `src/content.config.ts` define two typed
 collections:
 
-- `projects`: case-study identity, role, evidence, tools, optional demo media,
-  awards, decisions, and order.
+- `projects`: case-study identity, logo and screenshots, role, evidence, tools,
+  optional demo media, awards, decisions, and order. `src/data/projects.ts` sorts
+  them once: the first two lead, and `archived` entries leave every list and keep
+  only their URL and the Portfolio archive link.
 - `blog`: title, description, dates, author, slug, social image, draft state, and
   schema type.
 
@@ -91,7 +93,7 @@ pauses when the document is hidden. Long-form reading surfaces use an opaque bed
 ## Media
 
 Imported profile and gallery images use Astro's image pipeline for dimensions and
-responsive WebP output. Direct public media is restricted to stable URL assets:
+responsive WebP output, as do project screenshots and logos. Direct public media is restricted to stable URL assets:
 the downloadable CV, background, social preview, local Aero icons (each a 64px PNG
 plus 128px and 256px WebP from one 256px master, chosen per screen density through
 `srcset`), and project demos. Project videos are H.264 4:2:0 MP4 with faststart and
@@ -131,13 +133,13 @@ to the generated sitemap index.
 - `astro check`: source and template diagnostics.
 - `scripts/validate-assets.mjs`: every generated local HTML/CSS/XML reference.
 - Node tests: CommonJS API contracts and generated-route invariants.
-- Playwright: five responsive widths, a 360px phone pass (tab bar labels and
+- Playwright: six responsive widths, a 360px phone pass (tab bar labels and
   targets, Start sheet scrim and scroll hold, current-tab return to top, nested
   section highlight, photo viewer stacking and stepping, axe on every route),
   landscape phone layout, project demo autoplay and pause with a reduced-motion
   poster, icon sharpness on a 3x screen, multi-window open/drag/focus/control flows,
   direct routes, welcome timing and Escape dismissal, Start menu, protected email,
-  gallery focus, 404, console/network
+  gallery focus, Portfolio views, project windows, Start search, the approval demo, 404, console/network
   cleanliness, and axe serious/critical scans.
 - Throttled Playwright: mobile LCP and CLS budgets on three representative routes.
 

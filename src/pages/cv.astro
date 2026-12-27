@@ -11,10 +11,12 @@ const factSections = [
   { id: 'cv-skills', heading: 'Technical Skills', groups: resume.skills, separator: ', ', tags: true },
   { id: 'cv-honors', heading: 'Honors & Activities', groups: resume.honors, separator: '; ', tags: false },
 ];
+// `**text**` in resume data marks a bold run.
+const runs = (point: string) => point.split('**').map((text, index) => ({ text, bold: index % 2 === 1 }));
 const linkProps = (href: string) => (href.startsWith('/') ? { 'data-window-link': true } : { target: '_blank', rel: 'noopener' });
 ---
 
-<WindowPageLayout title="CV | Ian McCallum — Founder & AI Engineer" description="Ian McCallum's CV: founder of Beat the Clock, an AI consulting practice in Naperville, and UIUC Finance and Data Science student." windowTitle="CV" icon="cv" reading schema={schema}>
+<WindowPageLayout title="CV | Ian McCallum — Founder & AI Engineer" description="Ian McCallum's CV: building Patchwork, running Beat the Clock, an AI consulting practice in Naperville, and studying Finance and Data Science at UIUC." windowTitle="CV" icon="cv" reading schema={schema}>
   <div class="cv-viewer" data-cv-viewer data-cv-mode="aero">
     <div class="cv-toolbar no-print" data-cv-toolbar>
       <a class="aero-button" href={resume.pdf} download>Download PDF</a>
@@ -54,7 +56,7 @@ const linkProps = (href: string) => (href.startsWith('/') ? { 'data-window-link'
                 <p class="cv-entry__org">{entry.org}</p>
                 <p class="cv-entry__place">{entry.place}</p>
               </div>
-              {entry.points.length > 0 && <ul class="cv-points">{entry.points.map((point) => <li>{point.split('**').map((part, index) => (index % 2 ? <strong>{part}</strong> : part))}</li>)}</ul>}
+              {entry.points.length > 0 && <ul class="cv-points">{entry.points.map((point) => <li>{runs(point).map(({ text, bold }) => (bold ? <strong>{text}</strong> : text))}</li>)}</ul>}
             </div>
           ))}
         </section>
@@ -65,11 +67,11 @@ const linkProps = (href: string) => (href.startsWith('/') ? { 'data-window-link'
         {resume.projects.map((project) => (
           <div class="cv-entry cv-entry--project">
             <div class="cv-entry__head">
-              <h3 class="cv-entry__title"><a href={project.href} {...linkProps(project.href)}>{project.title}</a></h3>
-              <p class="cv-entry__stack">{project.stack}</p>
+              <h3 class="cv-entry__title">{project.href ? <a href={project.href} {...linkProps(project.href)}>{project.title}</a> : project.title}</h3>
+              <p class="cv-entry__stack">{project.stack}{project.partner && <>{' '}<a href={project.partner.href} {...linkProps(project.partner.href)}>{project.partner.name}</a></>}</p>
               <p class="cv-entry__date">{project.date}</p>
             </div>
-            <ul class="cv-points">{project.points.map((point) => <li>{point}</li>)}</ul>
+            <ul class="cv-points">{project.points.map((point) => <li>{runs(point).map(({ text, bold }) => (bold ? <strong>{text}</strong> : text))}</li>)}</ul>
           </div>
         ))}
       </section>
