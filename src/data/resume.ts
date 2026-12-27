@@ -13,6 +13,8 @@ export interface ResumeProject {
   title: string;
   href?: string;
   stack: string;
+  /** Named right after `stack`, linked to their own site. */
+  partner?: { name: string; href: string };
   date: string;
   points: string[];
 }
@@ -99,7 +101,8 @@ export const resume: Resume = {
     {
       title: 'Patchwork',
       href: '/portfolio/patchwork',
-      stack: 'Partners with Pedro Dias',
+      stack: 'Partners with',
+      partner: { name: 'Pedro Dias', href: 'https://pedrokdias.com' },
       date: 'Nov 2026 – Present',
       points: [
         'Finds what owners build onto their products, sizes what that gap could be worth, and shows who could make it.',

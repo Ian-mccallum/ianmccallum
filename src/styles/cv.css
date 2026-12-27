@@ -62,7 +62,7 @@
   .cv-viewer[data-cv-mode="corporate"] .cv-head h1 { font-size: 24.88pt; font-weight: 700; font-variant: small-caps; line-height: 1.1; }
   .cv-viewer[data-cv-mode="corporate"] .cv-contact { justify-content: center; margin-top: 2pt; color: #000; font-size: 9.5pt; line-height: 1.2; }
   .cv-viewer[data-cv-mode="corporate"] .cv-contact li + li::before { width: auto; height: auto; margin-inline: .4em; content: '|' / ''; background: none; }
-  .cv-viewer[data-cv-mode="corporate"] .cv-contact a { text-decoration: underline; text-decoration-thickness: .5pt; text-underline-offset: .15em; }
+  .cv-viewer[data-cv-mode="corporate"] :is(.cv-contact, .cv-entry__stack) a { text-decoration: underline; text-decoration-thickness: .5pt; text-underline-offset: .15em; }
   .cv-viewer[data-cv-mode="corporate"] .cv-section > h2 { margin: 4pt 0 4pt; padding: 0 0 1pt; font-size: 12pt; font-weight: 400; font-variant: small-caps; line-height: 1.12; background: none; border-bottom: .75pt solid #000; }
   .cv-viewer[data-cv-mode="corporate"] .cv-entry { padding: 0 0 0 .15in; border: 0; }
   .cv-viewer[data-cv-mode="corporate"] .cv-entry + .cv-entry { margin-top: 3.5pt; }

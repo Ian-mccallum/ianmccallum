@@ -162,6 +162,7 @@ test('CV mirrors the one-page PDF and offers corporate mode', () => {
   assert.match(html, /href="\/downloads\/Ian-McCallum-CV\.pdf" download/);
   for (const heading of ['Education', 'Experience', 'Projects', 'Technical Skills', 'Honors &amp; Activities']) assert.match(html, new RegExp(`<h2 id="cv-[a-z]+">${heading}</h2>`));
   assert.doesNotMatch(html, /@beatyourclock\.com/);
+  assert.match(html, /Partners with <a href="https:\/\/pedrokdias\.com"[^>]*>Pedro Dias<\/a>/);
   assert.ok(existsSync('dist/downloads/Ian-McCallum-CV.pdf'));
 });
 

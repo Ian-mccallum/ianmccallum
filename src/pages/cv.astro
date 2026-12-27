@@ -68,7 +68,7 @@ const linkProps = (href: string) => (href.startsWith('/') ? { 'data-window-link'
           <div class="cv-entry cv-entry--project">
             <div class="cv-entry__head">
               <h3 class="cv-entry__title">{project.href ? <a href={project.href} {...linkProps(project.href)}>{project.title}</a> : project.title}</h3>
-              <p class="cv-entry__stack">{project.stack}</p>
+              <p class="cv-entry__stack">{project.stack}{project.partner && <>{' '}<a href={project.partner.href} {...linkProps(project.partner.href)}>{project.partner.name}</a></>}</p>
               <p class="cv-entry__date">{project.date}</p>
             </div>
             <ul class="cv-points">{project.points.map((point) => <li>{runs(point).map(({ text, bold }) => (bold ? <strong>{text}</strong> : text))}</li>)}</ul>
