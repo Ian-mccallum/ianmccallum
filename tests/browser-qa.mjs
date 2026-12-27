@@ -143,6 +143,15 @@ await page.click('[data-window-frame] .window-control--close');
 await page.waitForURL(`${baseURL}/`);
 findings.interactions.push('multi-window open/focus/drag/minimize/restore/maximize/close, dynamic email/gallery hydration, Start/Escape, direct-route controls, close-to-home');
 
+// Home: the story link opens About over Home with the story unfolded.
+await page.goto(`${baseURL}/`, { waitUntil: 'networkidle' });
+await page.getByRole('link', { name: 'Read my story' }).press('Enter');
+const aboutWindow = page.locator('[data-window-route="/about"]');
+await aboutWindow.waitFor();
+if (!(await aboutWindow.locator('details.story').evaluate((story) => story.open))) failures.push('Read my story left the story folded');
+if (new URL(page.url()).pathname !== '/') failures.push('Read my story replaced Home');
+findings.interactions.push('Read my story opens About with the story unfolded');
+
 // Portfolio: two views, and projects that open over it as their own windows.
 await page.goto(`${baseURL}/portfolio`, { waitUntil: 'networkidle' });
 const cards = page.locator('.portfolio-icons');

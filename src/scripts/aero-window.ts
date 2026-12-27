@@ -187,13 +187,13 @@ function initAero() {
   const initDisclosures = (root: ParentNode) => {
     root.querySelectorAll<HTMLButtonElement>('[data-details-close]').forEach((button) => { button.hidden = false; });
   };
-  const openLinkedDisclosure = () => {
-    const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+  const openLinkedDisclosure = (hash = window.location.hash, root: ParentNode = document) => {
+    const target = hash ? root.querySelector<HTMLElement>(`#${CSS.escape(decodeURIComponent(hash.slice(1)))}`) : null;
     const details = target?.closest('details');
-    if (details && !details.open) {
-      details.open = true;
-      target?.scrollIntoView({ block: 'start' });
-    }
+    const opening = details && !details.open;
+    if (opening) details.open = true;
+    // The browser scrolls the page itself to an id; only a window, or a story just unfolded, needs help.
+    if (opening || root !== document) target?.scrollIntoView({ block: 'start' });
   };
 
   const hydrateDynamicWindow = (frame: HTMLElement) => {
@@ -218,7 +218,7 @@ function initAero() {
     if (existing) {
       restoreFrame(existing);
       enterFrame(existing);
-      if (url.hash) existing.querySelector<HTMLElement>(url.hash)?.scrollIntoView({ block: 'start' });
+      openLinkedDisclosure(url.hash, existing);
       return;
     }
 
@@ -248,7 +248,7 @@ function initAero() {
       updateTaskbar();
       openers.set(frame, opener);
       enterFrame(frame);
-      if (url.hash) frame.querySelector<HTMLElement>(url.hash)?.scrollIntoView({ block: 'start' });
+      openLinkedDisclosure(url.hash, frame);
       announce(`${frameTitle(frame)} opened.`);
     } catch {
       window.location.assign(url.href);
@@ -435,7 +435,7 @@ function initAero() {
   initApprovalDemos(document);
   initDisclosures(document);
   openLinkedDisclosure();
-  window.addEventListener('hashchange', openLinkedDisclosure);
+  window.addEventListener('hashchange', () => openLinkedDisclosure());
   if (primary) {
     syncMaximizeLabel(primary);
     ensureTaskbarItem(primary);

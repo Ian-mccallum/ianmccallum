@@ -235,7 +235,8 @@ auto-linking and names itself for the Home Screen.
 Ian's original About stays whole, in his own voice, behind a Vista-style round
 "Read my full story" expander under the first answer on About. It is a native
 `<details>`, so it works without JavaScript and is searchable in the page. A
-link to `/about#story` opens it, and a "Hide my story" button at its end folds
+link to `/about#story` opens it, even without JavaScript, because the id sits
+inside the expander, and a "Hide my story" button at its end folds
 it back to the summary. The question-led answers above and below stay short.
 About reads like a feature, one section at a time in a single centered column.
 Only the passions spread out: the open story's card spans the full sheet and its
@@ -274,10 +275,19 @@ visitor's last explicit choice is remembered. Print follows the visible mode.
 
 ### Home
 
-The Welcome window answers three questions in order: who this is, what Ian is
-building, and what to do next. Photo, name, and one sentence; two project cards;
-then Book a call, all projects, and the CV. On a phone, Book a call stays on the
-first screen at 390 by 844, and the links the tab bar already offers drop away.
+The Welcome window answers four questions in order: who this is, what Ian is
+building, what to do next, and who he is beyond the work. Photo, name, and an intro;
+two project cards; then Book a call, all projects, and the CV. Those stay visible
+without scrolling at 1440 by 900. On a phone, Book a call stays on the first screen
+at 390 by 844, and the links the tab bar already offers drop away.
+
+"Beyond the work" sits under a hairline on the window's own surface, never in
+cards, so it stays quieter than the projects: one real photo of Ian and four short
+facts, each with a small line icon on an ink tile. The facts are cuts of the full
+story in `src/data/profile.ts`. "Read my story" opens About with the story unfolded.
+
+A card's picture keeps its headline readable. From 480px wide, compact cards show
+the whole picture, and two cards sit side by side as soon as both fit.
 
 ### Portfolio and project pages
 

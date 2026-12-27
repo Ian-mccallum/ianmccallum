@@ -81,7 +81,11 @@ test('navigation uses real links and no hidden page copies', () => {
   for (const href of ['/about', '/portfolio', '/cv', '/photos', '/testimonials', '/blog', '/contact']) assert.match(html, new RegExp(`href="${href}"`));
   assert.doesNotMatch(html, /id="about-window"|id="portfolio-window"|ios-app-panel/);
   assert.doesNotMatch(html, /builds across disciplines/i);
-  assert.match(html, /I’m building Patchwork and running Beat the Clock/);
+  assert.match(html, /I’m an 18-year-old entrepreneur and futurist from Naperville\. I’m building Patchwork, running Beat the Clock/);
+  assert.match(html, /Beyond the work/);
+  for (const fact of ['Entrepreneur', 'Futurist', 'Live music', 'Explorer']) assert.match(html, new RegExp(`<strong>${fact}</strong>`));
+  // The story's id sits inside the expander, so a browser opens it even without JavaScript.
+  assert.match(html, /href="\/about#story"/);
   assert.match(html, /href="https:\/\/meet\.ianmccallum\.com"/);
   assert.match(html, /data-window-link/);
   assert.match(html, /aria-label="Social profiles"/);
@@ -128,7 +132,7 @@ test('Start search covers pages, projects and published posts', () => {
 
 test('About keeps Ian\'s full story, in his voice, behind Read my full story', () => {
   const html = readFileSync('dist/about/index.html', 'utf8');
-  assert.match(html, /<details class="story" id="story">/);
+  assert.match(html, /<details class="story">[^]*?<div class="story__body" id="story">/);
   assert.match(html, /Read my full story/);
   for (const heading of ['Early influences', 'Personal growth', 'Technical journey', 'Work experience', 'Community involvement', 'Building Beat the Clock']) assert.match(html, new RegExp(`<h3>${heading}</h3>`));
   for (const passion of ['Finding beauty in unexpected places', 'Concerts &amp; music', 'Movies', 'Ping pong']) assert.match(html, new RegExp(`<h4>${passion}</h4>`));

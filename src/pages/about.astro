@@ -15,9 +15,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id'
       <div><h1>About Ian McCallum</h1><p>{profile.title} · {profile.location}</p></div>
     </header>
     <section aria-labelledby="who-heading"><h2 id="who-heading">Who is Ian McCallum?</h2><p class="page-intro">Ian McCallum is an 18-year-old innovator, entrepreneur, futurist, and Finance &amp; Data Science student at the University of Illinois Urbana-Champaign.</p>
-      <details class="story" id="story">
+      <details class="story">
         <summary><span class="story__orb" aria-hidden="true"></span><span class="story__more">Read my full story</span><span class="story__less">Hide my story</span></summary>
-        <div class="story__body">
+        <div class="story__body" id="story">
           <p class="measure">{story.intro}</p>
           <div class="story__chapters">{story.chapters.map((chapter) => <div class="story__chapter"><h3>{chapter.heading}</h3>{chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>)}</div>
           <h3 class="story__passions">Hobbies &amp; interests</h3>

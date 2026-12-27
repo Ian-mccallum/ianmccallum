@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Headshot from '../components/seo/Headshot.astro';
 import WindowPageLayout from '../layouts/WindowPageLayout.astro';
 import Icon from '../components/aero/Icon.astro';
 import ProjectCard from '../components/content/ProjectCard.astro';
 import { profile } from '../data/profile';
+import { photos } from '../data/photos';
 import { projects, leadProjects } from '../data/projects';
 import { person, personReference } from '../data/identity';
 
@@ -12,12 +14,18 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://www.ianmccallum.com/#webpage', url: 'https://www.ianmccallum.com/', name: 'Ian McCallum', mainEntity: personReference, primaryImageOfPage: person.image },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://www.ianmccallum.com/#website', name: profile.name, url: 'https://www.ianmccallum.com/', publisher: personReference },
 ];
-// Compact screens already carry About, Portfolio and CV in the tab bar.
+// Short cuts of `story` in src/data/profile.ts; that is the full version, so keep them agreeing.
+const facts = [
+  { name: 'Entrepreneur', text: 'Started Beat the Clock in December 2024.', tint: 'spring', mark: 'M3 19V9l4-5h8l4 5v10zM3 9h16M9 19v-5h4v5' },
+  { name: 'Futurist', text: 'I want to build technology that feels like it came from the future.', tint: 'violet', mark: 'M11 2c4 3 5 7 4 12H7C6 9 7 5 11 2zM7 11l-3 3v4l4-3M15 11l3 3v4l-4-3M11 17v3M11 8v.5' },
+  { name: 'Live music', text: '75+ artists seen. Kanye West at Soldier Field is a favorite.', tint: 'coral', mark: 'M8 17V5l11-2v12M8 17a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0M19 15a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0' },
+  { name: 'Explorer', text: 'Old buildings and fall colors, camera in hand.', tint: 'water', mark: 'M2 7h4l2-3h6l2 3h4v12H2zM14.5 12.5a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0' },
+];
+const portrait = photos.find(({ alt }) => alt.includes('Chicago skyline'))!;
 const more = [
-  { href: '/about', label: 'About me', icon: 'about', tabbed: true },
-  { href: '/photos', label: 'Photos', icon: 'photos', tabbed: false },
-  { href: '/testimonials', label: 'Testimonials', icon: 'testimonials', tabbed: false },
-  { href: '/blog', label: 'Blog', icon: 'blog', tabbed: false },
+  { href: '/photos', label: 'Photos', icon: 'photos' },
+  { href: '/testimonials', label: 'Testimonials', icon: 'testimonials' },
+  { href: '/blog', label: 'Blog', icon: 'blog' },
 ] as const;
 ---
 
@@ -26,7 +34,7 @@ const more = [
     <header class="welcome-profile">
       <Headshot width={132} height={132} />
       <div><h1>Ian McCallum</h1><p class="welcome-role">{profile.title}</p></div>
-      <p class="welcome-intro">I’m building Patchwork and running Beat the Clock. I study Finance and Data Science at UIUC.</p>
+      <p class="welcome-intro">I’m {profile.age === 18 ? 'an' : 'a'} {profile.age}-year-old entrepreneur and futurist from Naperville. I’m building Patchwork, running Beat the Clock, and studying Finance and Data Science at UIUC.</p>
     </header>
     <div class="welcome-projects">{leadProjects.map((project) => <ProjectCard project={project} lead />)}</div>
     <div class="welcome-actions">
@@ -34,8 +42,18 @@ const more = [
       <a class="aero-button aero-button--secondary is-tabbed" href="/portfolio" data-window-link>See all {projects.length} projects</a>
       <a class="aero-button aero-button--secondary is-tabbed" href="/cv" data-window-link><Icon name="cv" size={20} />CV</a>
     </div>
+    <section class="welcome-me" aria-labelledby="beyond-heading">
+      <Image src={portrait.src} alt={portrait.alt} widths={[320, 640, 960]} sizes="(max-width: 760px) 92vw, 260px" loading="lazy" />
+      <div>
+        <h2 id="beyond-heading">Beyond the work</h2>
+        <ul>{facts.map(({ name, text, tint, mark }) => (
+          <li><svg class={`welcome-me__mark welcome-me__mark--${tint}`} aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={mark} /></svg><p><strong>{name}</strong> {text}</p></li>
+        ))}</ul>
+        <a href="/about#story" data-window-link>Read my story</a>
+      </div>
+    </section>
     <nav class="welcome-more" aria-label="More pages">
-      {more.map((item) => <a class:list={{ 'is-tabbed': item.tabbed }} href={item.href} data-window-link><Icon name={item.icon} size={30} />{item.label}</a>)}
+      {more.map((item) => <a href={item.href} data-window-link><Icon name={item.icon} size={30} />{item.label}</a>)}
     </nav>
   </div>
 </WindowPageLayout>
